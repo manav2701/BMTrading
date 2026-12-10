@@ -1,0 +1,3 @@
+[
+  { "check": "phone-number", "target": "+971 56 579 7900", "reason": "the brief gives this number: it is the client's own trading desk line, and the client asked for the same number on every contact point" }
+]

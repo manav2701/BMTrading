@@ -1,0 +1,13 @@
+gate: checking out/index.html (service); this takes a few minutes on a CPU Chrome
+gate: rounds used up; 2 FAIL open
+  FAIL photo-upscale    div.wrap.grid > div.span-6.start-7 > figure.sided.sided--short > img "img: The cut edge of  [390]
+       photo-f139907477-500.webp: 390x259 shown at 342x352, blown up 1.36x
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  FAIL screen-height    #trade section.section "What we tradeNew phones, sealed "  [390]
+       1725px, 2.04 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills
+       fix: make the section exactly one or two screens (--h: 1 or 2)
+  WAIVED phone-number div.span-6.start-7 > ul.reach > li:nth-of-type(1) > a.link "+971 56 579 7900": the brief gives this number: it is the client's own trading desk line, and the client asked for the same number on every contact point
+  waiver ignored (matches no open finding): neighbour "#quote section.section"
+  18 WARN (not blocking), first: scroll-reveal section#promise > div.wrap > p.mo-wh__te; pinned section#trade > div.wrap.mo-pc__grid "Wh; text-only section#process "The four steps of an or; copy-headings h2#quote-h "Send us a model list"; photo-credit (the page text)
+Stop fixing: put these open FAILs and the waivers in your report, then finish.
+GATE: OPEN 2 (rounds used up)

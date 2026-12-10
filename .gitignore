@@ -1,0 +1,7 @@
+node_modules/
+.next/
+out/
+.taste-skill/chrome-*/
+*.log
+.taste-skill/gate/
+.taste-skill/consistency/
