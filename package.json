@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "serve": "node tools/serve.mjs 3000",
+    "figures": "node tools/build-cube.mjs && node tools/build-map.mjs"
   },
   "dependencies": {
     "next": "^15.5.4",

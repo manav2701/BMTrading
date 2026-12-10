@@ -1,3 +1,12 @@
+/* The canonical origin. Change this one line when the domain is pointed at the site:
+   it drives the canonical link, the Open Graph URL, the structured data and the sitemap. */
+export const SITE = 'https://bigman.biz';
+
+const TITLE = 'Wholesale Phones from Dubai | Bulk iPhone & Android Supplier — BigMan Trading';
+const DESC =
+  'BigMan Trading supplies new, refurbished and used phones in bulk from the Dubai Free Zone. ' +
+  'Lots from 25 to 50,000 units, graded A to C, IMEI-listed before you pay, shipped to 48 countries.';
+
 const HEAD_ENTER =
   "document.documentElement.classList.add('m-enter');setTimeout(function(){document.documentElement.classList.add('m-enter-done')},700)";
 const HEAD_MOMENTS =
@@ -23,11 +32,92 @@ const HEAD_LOADER = `(function(){
 })()`;
 
 import Kit from './kit';
+import { QA } from './page';
 
 export const metadata = {
-  title: 'BigMan Trading: bulk phone sourcing from the Dubai Free Zone',
-  description:
-    'New, refurbished and used handsets in lots from 25 to 50,000 units, graded and shipped from the Dubai Free Zone to 48 countries.',
+  metadataBase: new URL(SITE),
+  title: TITLE,
+  description: DESC,
+  applicationName: 'BigMan Trading',
+  keywords: [
+    'wholesale phones Dubai', 'bulk mobile phone supplier', 'refurbished phones wholesale',
+    'used phone lots', 'IMEI listed stock', 'Dubai Free Zone phone trader',
+    'bulk iPhone supplier', 'graded phones A B C', 'B2B phone sourcing',
+  ],
+  alternates: { canonical: '/' },
+  robots: { index: true, follow: true, 'max-image-preview': 'large' },
+  openGraph: {
+    type: 'website',
+    url: SITE,
+    siteName: 'BigMan Trading',
+    title: TITLE,
+    description: DESC,
+    locale: 'en_AE',
+    images: [{ url: '/share.jpg', width: 1200, height: 630, alt: 'BigMan Trading, bulk phone sourcing from the Dubai Free Zone' }],
+  },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESC, images: ['/share.jpg'] },
+};
+
+
+const LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['Organization', 'LocalBusiness'],
+      '@id': SITE + '#org',
+      name: 'BigMan Trading',
+      description: DESC,
+      url: SITE,
+      email: 'contact@bigman.biz',
+      telephone: '+971565797900',
+      image: SITE + '/share.jpg',
+      logo: SITE + '/favicon.svg',
+      priceRange: '$',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Dubai',
+        addressRegion: 'Dubai',
+        addressCountry: 'AE',
+        streetAddress: 'Dubai Free Zone',
+      },
+      areaServed: 'Worldwide',
+      openingHoursSpecification: [{
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        opens: '09:00', closes: '19:00',
+      }],
+      contactPoint: [{
+        '@type': 'ContactPoint',
+        telephone: '+971565797900',
+        email: 'contact@bigman.biz',
+        contactType: 'sales',
+        availableLanguage: ['English', 'Arabic'],
+      }],
+      makesOffer: [
+        { '@type': 'Offer', name: 'New, sealed phones in bulk', category: 'Wholesale mobile phones' },
+        { '@type': 'Offer', name: 'Refurbished phones graded A to C', category: 'Wholesale mobile phones' },
+        { '@type': 'Offer', name: 'Used phones in mixed-grade lots', category: 'Wholesale mobile phones' },
+        { '@type': 'Offer', name: 'Back-to-back phone deals', category: 'Wholesale mobile phones' },
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': SITE + '#site',
+      url: SITE,
+      name: 'BigMan Trading',
+      publisher: { '@id': SITE + '#org' },
+      inLanguage: 'en',
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': SITE + '#faq',
+      mainEntity: QA.map(([q, a]) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
+    },
+  ],
 };
 
 export default function RootLayout({ children }) {
@@ -48,7 +138,9 @@ export default function RootLayout({ children }) {
         <meta name="twitter:card" content="summary_large_image" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <meta name="theme-color" content="#e9eaf4" />
-        {/* <link rel="canonical" href="https://[the client's domain]/"> */}
+        <link rel="canonical" href={SITE + '/'} />
+        <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD) }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link

@@ -1,82 +1,266 @@
 {
- "start": "2026-12-10T16:20:19.870Z",
+ "start": "2026-12-10T20:16:31.672Z",
  "round": 3,
  "idle": 0,
  "errors": 0,
  "status": "open",
  "history": [
   {
-   "at": "2026-12-10T17:17:38.318Z",
-   "mode": "hook",
-   "host": "claude",
-   "status": "fail",
-   "fails": 21,
-   "round": 0,
-   "reused": false,
-   "stopHookActive": false,
-   "decision": "block",
-   "reason": "21 FAILs remain (not a round: the gate has not been run by hand in this build yet):"
-  },
-  {
-   "at": "2026-12-10T17:24:38.778Z",
+   "at": "2026-12-10T21:41:40.767Z",
    "mode": "manual",
    "status": "fail",
-   "fails": 3,
+   "fails": 107,
    "round": 1,
    "reused": false,
    "stopHookActive": false
   },
   {
-   "at": "2026-12-10T17:27:46.381Z",
+   "at": "2026-12-10T21:48:13.741Z",
    "mode": "manual",
    "status": "fail",
-   "fails": 4,
+   "fails": 65,
    "round": 2,
    "reused": false,
    "stopHookActive": false
   },
   {
-   "at": "2026-12-10T17:36:05.695Z",
+   "at": "2026-12-10T21:48:19.097Z",
    "mode": "manual",
-   "status": "open",
-   "fails": 2,
-   "round": 3,
-   "reused": false,
+   "status": "fail",
+   "fails": 65,
+   "round": 2,
+   "reused": true,
    "stopHookActive": false
   },
   {
-   "at": "2026-12-10T17:44:09.607Z",
-   "mode": "hook",
-   "host": "claude",
-   "decision": "allow",
-   "reason": "no build is active here",
-   "stopHookActive": true
+   "at": "2026-12-10T21:48:23.575Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 65,
+   "round": 2,
+   "reused": true,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-10T21:48:45.243Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 65,
+   "round": 2,
+   "reused": true,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-10T21:56:12.397Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 38,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
   }
  ],
  "max": 3,
  "marker": {
-  "page": "out/index.html",
-  "url": null,
+  "page": null,
+  "url": "http://localhost:3000/",
   "root": "out",
   "kind": "service",
   "category": "wholesale mobile phone sourcing and trade",
   "primary": "Get a quote",
   "rounds": 3,
-  "start": "2026-12-10T16:20:19.870Z",
+  "start": "2026-12-10T20:16:31.672Z",
   "by": "gate.mjs --start"
  },
- "roundKey": "074e927068b7e981:174b551e",
+ "manual": true,
+ "roundKey": "e6cdb8f4caf6b594:0536cb39",
  "roundFree": false,
  "idleFree": false,
  "blockKey": null,
- "fp": "074e927068b7e981",
- "page": "out/index.html",
+ "fp": "e6cdb8f4caf6b594",
+ "page": "http://localhost:3000/",
  "found": {
   "fails": [
    {
+    "check": "button-styles",
+    "where": "(one screen)",
+    "msg": "3 button styles on one screen: soft, fill #15181b (\"Get a quote\"); soft, fill #0f7a3a, outline #0f7a3a (\"WhatsApp\"); pill, fill #0f7a3a (\"WhatsApp\"); the odd one out: \"WhatsApp\"",
+    "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "button-styles"
+    ],
+    "wheres": [
+     "(one screen)"
+    ]
+   },
+   {
+    "check": "button-styles",
+    "where": "(the page)",
+    "msg": "4 button styles on the page: soft, fill #0f7a3a, outline #0f7a3a x4 (\"WhatsApp\"); soft, fill #15181b x5 (\"Get a quote\"); pill, fill #0f7a3a x1 (\"WhatsApp\"); soft, fill #f1efeb x1 (\"Get a quote\")",
+    "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "button-styles"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "same-action",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--wa \"WhatsApp\"",
+    "msg": "\"WhatsApp\" appears 2 times in different looks: soft, fill #0f7a3a, outline #0f7a3a and pill, fill #0f7a3a",
+    "fix": "draw one action the same way everywhere (only the nav copy may be one size smaller)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "same-action"
+    ],
+    "wheres": [
+     "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--wa \"WhatsApp\""
+    ]
+   },
+   {
+    "check": "copy-headings",
+    "where": "h2#case-h \"The BigMan case\"",
+    "msg": "\"The BigMan case\" names no product, part, place or section (6 headings like it; at most one brand line per page) (and 5 more like it: \"Send your list\", \"Read the quote\", \"We match and grade\", \"It ships\", ...)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "h2#case-h \"The BigMan case\""
+    ]
+   },
+   {
+    "check": "centre-axis",
+    "where": "main#top > section.hero.bm-hero > div.wrap.bm-hero__inner > p.hero__kicker \"Dubai Free Zone · shipping to 48 countri\"",
+    "msg": "centred text 496px left of the middle of its page (224px against 720px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "centre-axis"
+    ],
+    "wheres": [
+     "main#top > section.hero.bm-hero > div.wrap.bm-hero__inner > p.hero__kicker \"Dubai Free Zone · shipping to 48 countri\""
+    ]
+   },
+   {
+    "check": "centre-axis",
+    "where": "h1#hero-h \"Wholesale phones, shipped from Dubai.\"",
+    "msg": "centred text 239px left of the middle of its page (481px against 720px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "centre-axis"
+    ],
+    "wheres": [
+     "h1#hero-h \"Wholesale phones, shipped from Dubai.\""
+    ]
+   },
+   {
+    "check": "centre-axis",
+    "where": "main#top > section.hero.bm-hero > div.wrap.bm-hero__inner > p.hero__lead \"New, refurbished and used handsets in lo\"",
+    "msg": "centred text 286px left of the middle of its page (434px against 720px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "centre-axis"
+    ],
+    "wheres": [
+     "main#top > section.hero.bm-hero > div.wrap.bm-hero__inner > p.hero__lead \"New, refurbished and used handsets in lo\""
+    ]
+   },
+   {
+    "check": "text-contrast",
+    "where": "section#case > div.wrap.mo-pc__grid > div.mo-pc__text > p.t-label \"The BigMan case\"",
+    "msg": "a caption, label or muted line in #f1efeb on #f1efeb reads 1:1 (needs 4.5:1); 2 like it, like \"How an order runs\"",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-contrast"
+    ],
+    "wheres": [
+     "section#case > div.wrap.mo-pc__grid > div.mo-pc__text > p.t-label \"The BigMan case\""
+    ]
+   },
+   {
+    "check": "text-contrast",
+    "where": "div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(4) > p.bm-step__tray \"The empty tray: an in-port and an out-po\"",
+    "msg": "body text in #f1efeb on #f1efeb reads 1:1 (needs 7:1)",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-contrast"
+    ],
+    "wheres": [
+     "div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(4) > p.bm-step__tray \"The empty tray: an in-port and an out-po\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#quote / footer#contact",
+    "msg": "1040px between these sections (never on one screen), +749% against the median 123px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#quote / footer#contact"
+    ]
+   },
+   {
+    "check": "photo-upscale",
+    "where": "section#grades > div.wrap.grid > figure.bm-tall.span-6 > img \"img: A dealer checking a boxed handset a\"",
+    "msg": "bmt-warehouse-1024.webp: 662x372 shown at 628x785, blown up 2.11x",
+    "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "photo-upscale"
+    ],
+    "wheres": [
+     "section#grades > div.wrap.grid > figure.bm-tall.span-6 > img \"img: A dealer checking a boxed handset a\""
+    ]
+   },
+   {
     "check": "phone-number",
     "where": "div.span-6.start-7 > ul.reach > li:nth-of-type(1) > a.link \"+971 56 579 7900\"",
-    "msg": "a phone number in international format: \"+971 56 579 7900\"; a visitor can dial it and reach a stranger (and 2 more like it: div.grid > div.span-6.start-7 > div.socials > a:nth-of-type(1), again here)",
+    "msg": "a phone number in international format: \"+971 56 579 7900\"; a visitor can dial it and reach a stranger (and 9 more like it: div.grid > div.span-6.start-7 > div.socials > a:nth-of-type(3) in its aria-label, header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--wa, section.hero.bm-hero > div.wrap.bm-hero__inner > div.btn-row.bm-hero__cta > a.btn.btn--wa, ...)",
     "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
     "widths": [
      1440
@@ -90,25 +274,362 @@
     ]
    },
    {
-    "check": "photo-upscale",
-    "where": "div.wrap.grid > div.span-6.start-7 > figure.sided.sided--short > img \"img: The cut edge of corrugated board, c\"",
-    "msg": "photo-f139907477-500.webp: 390x259 shown at 342x352, blown up 1.36x",
-    "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)",
+    "check": "empty-area",
+    "where": "section#quote \"Your quote request\"",
+    "msg": "51% of the section is empty: 832px under its last (dd), in its 1620px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "empty-area"
+    ],
+    "wheres": [
+     "section#quote \"Your quote request\""
+    ]
+   },
+   {
+    "check": "hero-screen",
+    "where": "main#top > section.hero.bm-hero \"Dubai Free Zone · shipping to 48 countri\"",
+    "msg": "the hero's content is 63px taller than the hero (scrollHeight 963, clientHeight 900): it spills out or scrolls inside it (SR-1)",
+    "fix": "fit the hero's content inside the hero's box: shorten the text or the picture, never let it spill",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-screen"
+    ],
+    "wheres": [
+     "main#top > section.hero.bm-hero \"Dubai Free Zone · shipping to 48 countri\""
+    ]
+   },
+   {
+    "check": "hero-screen",
+    "where": "main#top > section.hero.bm-hero > figure.bm-lede",
+    "msg": "the <figure> lies outside the hero's box (733-943px, the hero 0-900px) (SR-1)",
+    "fix": "fit the hero's content inside the hero's box: shorten the text or the picture, never let it spill",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-screen"
+    ],
+    "wheres": [
+     "main#top > section.hero.bm-hero > figure.bm-lede"
+    ]
+   },
+   {
+    "check": "hero-screen",
+    "where": "main#top > section.hero.bm-hero > figure.bm-lede > img \"A freighter on the apron at dusk, a nett\"",
+    "msg": "\"A freighter on the apron at dusk\" lies outside the hero's box (733-943px, the hero 0-900px) (and 2 more like it: \"Go to the phone lots we \", main#top > section.hero.bm-hero > a.bm-scroll > svg) (SR-1)",
+    "fix": "fit the hero's content inside the hero's box: shorten the text or the picture, never let it spill",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-screen"
+    ],
+    "wheres": [
+     "main#top > section.hero.bm-hero > figure.bm-lede > img \"A freighter on the apron at dusk, a nett\""
+    ]
+   },
+   {
+    "check": "hero-screen",
+    "where": "main#top > section.hero.bm-hero > a.bm-scroll \"Go to the phone lots we trade\"",
+    "msg": "\"Go to the phone lots we trade\" ends at 963px, below the hero's content line at 876px (the 900px screen less 24px) (SR-1)",
+    "fix": "keep the hero's content between the nav and 24px above the fold (and the action bar): shorten the picture or the text; a docked strip 96px at most",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-screen"
+    ],
+    "wheres": [
+     "main#top > section.hero.bm-hero > a.bm-scroll \"Go to the phone lots we trade\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#grades \"Phone gradesEvery unit is tested, IMEI-l\"",
+    "msg": "the section's content does not fit it: its content is 5px taller than the section (scrollHeight 905, clientHeight 900); its lowest content ends 905px below its top, past 828px (the section less 72px of bottom padding); 2 parts lie outside the section's box (SR-2)",
+    "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "section#grades \"Phone gradesEvery unit is tested, IMEI-l\"",
+     "section#grades > div.wrap.grid > figure.bm-tall.span-6"
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#coverage \"Shipping coverageA free-zone desk beside\"",
+    "msg": "the section's content does not fit it: its lowest content ends 887px below its top, past 828px (the section less 72px of bottom padding) (SR-2)",
+    "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "section#coverage \"Shipping coverageA free-zone desk beside\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main#top > section.hero.bm-hero \"Dubai Free Zone · shipping to 48 countri\"",
+    "msg": "the section needs exactly one in-flow child .wrap (it has 3 in-flow children, 1 .wrap) (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main#top > section.hero.bm-hero \"Dubai Free Zone · shipping to 48 countri\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main#top > section.hero.bm-hero > div.wrap.bm-hero__inner \"Dubai Free Zone · shipping to 48 countri\"",
+    "msg": "the hero's .wrap holds 5 children, 0 of them .hero-text: one .hero-text and at most one strip (and 1 more like it: \"WhatsApp\") (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main#top > section.hero.bm-hero > div.wrap.bm-hero__inner \"Dubai Free Zone · shipping to 48 countri\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main#top > section.hero.bm-hero > figure.bm-lede",
+    "msg": "a box runs 0-1440px, outside the container lines of section 1 at 80-1360px: full width is for background layers and grounds only (SR-6)",
+    "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main#top > section.hero.bm-hero > figure.bm-lede"
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div.wrap.bm-hero__inner > ul.bm-facts > li:nth-of-type(1) > span \"units a lot\"",
+    "msg": "1 text block starts on a left line at x 256, 176px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div.wrap.bm-hero__inner > ul.bm-facts > li:nth-of-type(1) > span \"units a lot\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "h1#hero-h \"Wholesale phones,shipped from Dubai.\"",
+    "msg": "the h1 starts 127px right of the container's left: every h1 and h2 starts on it, 2px either way (and 3 more like it: x 205, x 88, x 106) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "h1#hero-h \"Wholesale phones,shipped from Dubai.\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main#top > section.hero.bm-hero > div.wrap.bm-hero__inner > p.hero__kicker \"Dubai Free Zone · shipping to 48 countri\"",
+    "msg": "\"Dubai Free Zone · shipping to 48\" is set centred across 820px, over half the 1280px container: text that wide is set left (SR-6)",
+    "fix": "set the text left (text-align: start)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main#top > section.hero.bm-hero > div.wrap.bm-hero__inner > p.hero__kicker \"Dubai Free Zone · shipping to 48 countri\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "section#coverage > div.wrap > figure.bm-map > img \"A dotted world map with Dubai marked and\"",
+    "msg": "a <img> over half the container wide runs 310-1130px, not on the container's lines at 80-1360px (and 1 more like it: main#top > section.hero.bm-hero > figure.bm-lede) (SR-6)",
+    "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "section#coverage > div.wrap > figure.bm-map > img \"A dotted world map with Dubai marked and\""
+    ]
+   },
+   {
+    "check": "nav-covers",
+    "where": "footer#contact > a.bm-wa \"WhatsApp\"",
+    "msg": "sits on top of the text \"Every unit is opened, tested and stamped\" while the page scrolls: part of the line shows beside it",
+    "fix": "make the fixed nav one opaque band across the whole screen, or let it scroll away with the page",
     "widths": [
      390
     ],
     "from": "consistency",
     "ids": [
-     "photo-upscale"
+     "nav-covers"
     ],
     "wheres": [
-     "div.wrap.grid > div.span-6.start-7 > figure.sided.sided--short > img \"img: The cut edge of corrugated board, c\""
+     "footer#contact > a.bm-wa \"WhatsApp\""
+    ]
+   },
+   {
+    "check": "off-viewport",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar \"Skip to content BigMan Trading Get a quo\"",
+    "msg": "at 320px wide it runs 32px past the screen's right edge (the page is 376px wide and scrolls sideways)",
+    "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+    "widths": [
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-viewport"
+    ],
+    "wheres": [
+     "header.nav.nav--centre > div.wrap.nav__bar \"Skip to content BigMan Trading Get a quo\""
+    ]
+   },
+   {
+    "check": "off-viewport",
+    "where": "div.wrap > ol.bm-rail.grid > li.bm-rail__step.span-3 \"01 Send your list The models, the volume\"",
+    "msg": "at 320px wide it runs 56px past the screen's right edge (the page is 376px wide and scrolls sideways)",
+    "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+    "widths": [
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-viewport"
+    ],
+    "wheres": [
+     "div.wrap > ol.bm-rail.grid > li.bm-rail__step.span-3 \"01 Send your list The models, the volume\""
+    ]
+   },
+   {
+    "check": "off-viewport",
+    "where": "div.wrap > ol.bm-rail.grid > li.bm-rail__step.span-3 \"02 Read the quote Price, incoterm and th\"",
+    "msg": "at 320px wide it runs 56px past the screen's right edge (the page is 376px wide and scrolls sideways)",
+    "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+    "widths": [
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-viewport"
+    ],
+    "wheres": [
+     "div.wrap > ol.bm-rail.grid > li.bm-rail__step.span-3 \"02 Read the quote Price, incoterm and th\""
+    ]
+   },
+   {
+    "check": "off-viewport",
+    "where": "div.wrap > ol.bm-rail.grid > li.bm-rail__step.span-3 \"03 We match and grade Stock found, teste\"",
+    "msg": "at 320px wide it runs 56px past the screen's right edge (the page is 376px wide and scrolls sideways)",
+    "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+    "widths": [
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-viewport"
+    ],
+    "wheres": [
+     "div.wrap > ol.bm-rail.grid > li.bm-rail__step.span-3 \"03 We match and grade Stock found, teste\""
+    ]
+   },
+   {
+    "check": "off-viewport",
+    "where": "div.wrap > ol.bm-rail.grid > li.bm-rail__step.span-3 \"04 It ships Cleared in the free zone and\"",
+    "msg": "at 320px wide it runs 56px past the screen's right edge (the page is 376px wide and scrolls sideways)",
+    "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+    "widths": [
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-viewport"
+    ],
+    "wheres": [
+     "div.wrap > ol.bm-rail.grid > li.bm-rail__step.span-3 \"04 It ships Cleared in the free zone and\""
+    ]
+   },
+   {
+    "check": "off-viewport",
+    "where": "footer#contact > a.bm-wa",
+    "msg": "at 320px wide it runs 32px past the screen's right edge (the page is 376px wide and scrolls sideways)",
+    "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+    "widths": [
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-viewport"
+    ],
+    "wheres": [
+     "footer#contact > a.bm-wa"
+    ]
+   },
+   {
+    "check": "sparse",
+    "where": "#quote section.section \"Your quote requestSend the model\"",
+    "msg": "its content fills 42% of its screen; merge it or give it its visual (0.55 is the aim)",
+    "fix": "fill the section or make it a screen shorter",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "sparse"
+    ],
+    "wheres": [
+     "#quote section.section \"Your quote requestSend the model\""
     ]
    },
    {
     "check": "screen-height",
-    "where": "#trade section.section \"What we tradeNew phones, sealed \"",
-    "msg": "1725px, 2.04 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills",
+    "where": "#trade section.section \"Phone lots we tradeEach line is \"",
+    "msg": "2401px, 2.84 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills",
     "fix": "make the section exactly one or two screens (--h: 1 or 2)",
     "widths": [
      390
@@ -118,11 +639,85 @@
      "screen-height"
     ],
     "wheres": [
-     "#trade section.section \"What we tradeNew phones, sealed \""
+     "#trade section.section \"Phone lots we tradeEach line is \""
+    ]
+   },
+   {
+    "check": "screen-height",
+    "where": "#case section.section.ground-inverse \"The BigMan caseThe BigMan caseOu\"",
+    "msg": "2457px, 2.91 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills",
+    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-height"
+    ],
+    "wheres": [
+     "#case section.section.ground-inverse \"The BigMan caseThe BigMan caseOu\""
+    ]
+   },
+   {
+    "check": "neighbour-ground",
+    "where": "#process section.section \"The order processSend a model li\"",
+    "msg": "framed, 92px of #promise section.section.statement \"What we hold toThe grade we writ\"'s ground shows",
+    "fix": "end the ground with the section",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour-ground"
+    ],
+    "wheres": [
+     "#process section.section \"The order processSend a model li\""
+    ]
+   },
+   {
+    "check": "screen-height",
+    "where": "#quote section.section \"Your quote requestSend the model\"",
+    "msg": "1835px, 2.17 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills",
+    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-height"
+    ],
+    "wheres": [
+     "#quote section.section \"Your quote requestSend the model\""
+    ]
+   },
+   {
+    "check": "hero-fold",
+    "where": "section.hero.bm-hero section.hero.bm-hero \"Dubai Free Zone · shipping to 48\"",
+    "msg": "ends at y 1065, past the fold (844): 1.26 screens tall",
+    "fix": "the hero fills the first screen alone, its button inside it",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-fold"
+    ],
+    "wheres": [
+     "section.hero.bm-hero section.hero.bm-hero \"Dubai Free Zone · shipping to 48\""
     ]
    }
   ],
   "warns": [
+   {
+    "check": "cut-text",
+    "where": "div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(4) > p.bm-step__tray \"The empty tray: an in-port and an out-po\"",
+    "msg": "cut 12px at the bottom by the overflow of section#case > div.wrap.mo-pc__grid (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
    {
     "check": "scroll-reveal",
     "where": "section#promise > div.wrap > p.mo-wh__text \"The grade we write on the invoice is the\"",
@@ -135,8 +730,18 @@
     "from": "consistency"
    },
    {
+    "check": "scroll-reveal",
+    "where": "section#case \"The BigMan case The BigMan case Our mark\"",
+    "msg": "starts \"border-left-color\" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on li.mo-pc__step:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
     "check": "pinned",
-    "where": "section#trade > div.wrap.mo-pc__grid \"What we trade New phones, sealed from di\"",
+    "where": "section#case > div.wrap.mo-pc__grid \"The BigMan case The BigMan case Our mark\"",
     "msg": "held on screen for 1 screen of scroll (position: sticky) while the page moves on (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)",
     "fix": "let the section scroll with the page",
     "widths": [
@@ -145,31 +750,60 @@
     "from": "consistency"
    },
    {
-    "check": "text-only",
-    "where": "section#process \"The four steps of an order\"",
-    "msg": "the section is only text: no picture, icon, mock or effect in it",
-    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "copy-headings",
-    "where": "h2#quote-h \"Send us a model list\"",
-    "msg": "\"Send us a model list\" names no product, part, place or section (the one brand line a page may have)",
-    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "check": "no-visual",
+    "where": "main#top > section.hero.bm-hero \"Wholesale phones, shipped from Dubai.\"",
+    "msg": "pictures, effects and mocks cover 22% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
     "widths": [
      1440
     ],
     "from": "consistency"
    },
    {
-    "check": "photo-credit",
-    "where": "(the page text)",
-    "msg": "1 library source (wikimedia): the page credits wikimedia; confirm each shows the client's own product, place or people",
-    "fix": "confirm the library photograph shows the client's own product, place or people; otherwise replace it",
+    "check": "same-action",
+    "where": "section.hero.bm-hero > div.wrap.bm-hero__inner > div.btn-row.bm-hero__cta > a.btn.btn--primary \"Get a quote\"",
+    "msg": "the first screen shows 2 actions twice, in the nav and in the hero (\"Get a quote\", \"WhatsApp the desk\")",
+    "fix": "one action twice at most: the main one in the nav and the hero; give the hero's second button its own job or drop the nav's",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--wa \"WhatsApp\"",
+    "msg": "\"WhatsApp\" does not start with a verb (book, buy, try, start, get, see...) (and 1 more like it: \"WhatsApp the desk\")",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--wa \"WhatsApp\"",
+    "msg": "3 labels for one target /971565797900?text=Hello%20BigMan%20Trading.%20I%20am%20after%20a%20quote.%20Models%3A%20%3B%20Volume%3A%20%3B%20Country%3A%20.: \"WhatsApp\", \"WhatsApp the desk\", \"Send on WhatsApp\"",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "contrast",
+    "where": "figure.mo-pc__visual.bm-stage:nth-of-type(4) > ol.bm-keys > li.bm-key:nth-of-type(4) > span.bm-key__name \"Back-to-back\"",
+    "msg": "body text over a effect reads at 1.3:1 at its worst tenth (needs 4.5:1) (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.bm-hero / section#trade",
+    "msg": "53px between these sections, -57% against the median 123px",
+    "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      1440
     ],
@@ -177,8 +811,8 @@
    },
    {
     "check": "nav-labels",
-    "where": "header.nav.nav--split > div.wrap.nav__bar > a.nav__logo \"BigMan Trading\"",
-    "msg": "\"BigMan Trading\" opens a section headed \"Bulk phone sourcing for importers\"",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > a.nav__logo \"BigMan Trading\"",
+    "msg": "\"BigMan Trading\" opens a section headed \"Wholesale phones, shipped from Dubai.\"",
     "fix": "name each nav link after the heading of the section it opens",
     "widths": [
      1440
@@ -187,8 +821,8 @@
    },
    {
     "check": "nav-labels",
-    "where": "div.nav__item:nth-of-type(1) > div.nav__menu > div.wrap.grid > a.menu-card.span-3:nth-of-type(1) \"NewSealed, from distribution\"",
-    "msg": "\"NewSealed, from distribution\" opens a section headed \"What we trade\"",
+    "where": "div.nav__item:nth-of-type(1) > div.nav__menu > div.wrap.grid > a.bm-menu-card.span-3:nth-of-type(1) \"01New, sealedSealed factory boxes\"",
+    "msg": "\"01New, sealedSealed factory boxes\" opens a section headed \"Phone lots we trade\"",
     "fix": "name each nav link after the heading of the section it opens",
     "widths": [
      1440
@@ -197,8 +831,8 @@
    },
    {
     "check": "nav-labels",
-    "where": "div.nav__item:nth-of-type(1) > div.nav__menu > div.wrap.grid > a.menu-card.span-3:nth-of-type(2) \"RefurbishedGrade A, B or C\"",
-    "msg": "\"RefurbishedGrade A, B or C\" opens a section headed \"What we trade\"",
+    "where": "div.nav__item:nth-of-type(1) > div.nav__menu > div.wrap.grid > a.bm-menu-card.span-3:nth-of-type(2) \"02RefurbishedGraded A, B or C\"",
+    "msg": "\"02RefurbishedGraded A, B or C\" opens a section headed \"Phone lots we trade\"",
     "fix": "name each nav link after the heading of the section it opens",
     "widths": [
      1440
@@ -207,8 +841,8 @@
    },
    {
     "check": "nav-labels",
-    "where": "div.nav__item:nth-of-type(1) > div.nav__menu > div.wrap.grid > a.menu-card.span-3:nth-of-type(3) \"UsedMixed-grade lots\"",
-    "msg": "\"UsedMixed-grade lots\" opens a section headed \"What we trade\"",
+    "where": "div.nav__item:nth-of-type(1) > div.nav__menu > div.wrap.grid > a.bm-menu-card.span-3:nth-of-type(3) \"03Used lotsMixed grades, IMEI listed\"",
+    "msg": "\"03Used lotsMixed grades, IMEI listed\" opens a section headed \"Phone lots we trade\"",
     "fix": "name each nav link after the heading of the section it opens",
     "widths": [
      1440
@@ -217,8 +851,8 @@
    },
    {
     "check": "nav-labels",
-    "where": "div.nav__item:nth-of-type(1) > div.nav__menu > div.wrap.grid > a.menu-card.span-3:nth-of-type(4) \"Back-to-backNo stock held\"",
-    "msg": "\"Back-to-backNo stock held\" opens a section headed \"What we trade\"",
+    "where": "div.nav__item:nth-of-type(1) > div.nav__menu > div.wrap.grid > a.bm-menu-card.span-3:nth-of-type(4) \"04Back-to-backMatched seller, ships dire\"",
+    "msg": "\"04Back-to-backMatched seller, ships dire\" opens a section headed \"Phone lots we trade\"",
     "fix": "name each nav link after the heading of the section it opens",
     "widths": [
      1440
@@ -227,19 +861,9 @@
    },
    {
     "check": "nav-labels",
-    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(2) > a.nav__link \"Process\"",
-    "msg": "\"Process\" opens a section headed \"The four steps of an order\"",
-    "fix": "name each nav link after the heading of the section it opens",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "nav-labels",
-    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(3) > a.nav__link \"Coverage\"",
-    "msg": "\"Coverage\" opens a section headed \"Dubai in, 48 countries out\"",
-    "fix": "name each nav link after the heading of the section it opens",
+    "where": "div.nav__item:nth-of-type(1) > div.nav__menu > div.wrap.grid > a.bm-menu-card.span-3:nth-of-type(1) \"01New, sealedSealed factory bo\"",
+    "msg": "4 entries of one menu go to the same place (#trade): \"01New, sealedSealed factory bo\", \"02RefurbishedGraded A, B or C\", \"03Used lotsMixed grades, IMEI \", \"04Back-to-backMatched seller, \"",
+    "fix": "give each menu entry its own target (its section, its tab, its page), or show fewer entries",
     "widths": [
      1440
     ],
@@ -247,8 +871,8 @@
    },
    {
     "check": "nav-current",
-    "where": "header.nav.nav--split",
-    "msg": "the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "where": "header.nav.nav--centre",
+    "msg": "the nav stays on screen with 5 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
     "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
     "widths": [
      1440
@@ -256,8 +880,40 @@
     "from": "consistency"
    },
    {
+    "check": "photo-repeat",
+    "where": "section#grades > div.wrap.grid > figure.bm-tall.span-6 > img \"bmt-warehouse.webp\"",
+    "msg": "the photograph bmt-warehouse.webp is shown 2 times on the page: a picture the visitor has already seen",
+    "fix": "show each photograph once: a different picture of what this section names, or none",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-repeat",
+    "where": "div.wrap.grid > div.span-6.start-7 > figure.bm-side-photo > img \"bmt-contact.webp\"",
+    "msg": "the photograph bmt-contact.webp is shown 2 times on the page: a picture the visitor has already seen",
+    "fix": "show each photograph once: a different picture of what this section names, or none",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-contrast",
+    "where": "div.wrap.mo-pc__grid > div.mo-pc__text > div.btn-row > a.btn.btn--primary \"Get a quote\"",
+    "msg": "the button \"Get a quote\" (#f1efeb) stands only 1.00:1 off the ground around it: it reads as part of the ground, or as switched off (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
     "check": "action-count",
-    "where": "footer#contact > div.wrap > div.closing__cta.close--type > a.btn.btn--primary",
+    "where": "div.wrap > div.closing__cta.close--type > div.btn-row > a.btn.btn--primary",
     "msg": "the main action \"Get a quote\" is on 6 buttons and links: the nav, the hero and the closing call carry it; elsewhere a section has its own action",
     "fix": "the main action in the nav, the hero and the closing call; give the other sections their own action",
     "widths": [
@@ -267,7 +923,7 @@
    },
    {
     "check": "action-repeat",
-    "where": "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"get a quote\"",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary:nth-of-type(2) \"get a quote\"",
     "msg": "\"get a quote\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
     "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
     "widths": [
@@ -277,8 +933,18 @@
    },
    {
     "check": "section-air",
-    "where": "section#process \"The four steps of an orderSend a model l\"",
-    "msg": "the content fills 52.4% of the section's height (472 of 900px): 55% or more (40% WARN) (SR-3)",
+    "where": "section#grades / section#quote",
+    "msg": "111px of air between the content of these two sections: 128-480px (64-600px WARN) (SR-3)",
+    "fix": "keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#quote \"Your quote requestSend the models and th\"",
+    "msg": "the content fills 42.2% of the section's height (760 of 1800px): 55% or more (40% WARN) (SR-3)",
     "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
     "widths": [
      1440
@@ -286,10 +952,10 @@
     "from": "consistency"
    },
    {
-    "check": "container-edges",
-    "where": "div.wrap.mo-pc__grid > div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) \"New phones, sealed from distributionFact\"",
-    "msg": "4 text blocks start on a left line at x 106, 26px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"Refurbished phones, graded A to \", \"Used phones in mixed-grade lotsT\", \"Back-to-back phone dealsYou give\") (it is in a scroll scene: told as a WARN) (SR-6)",
-    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "check": "split-pair",
+    "where": "section#case > div.wrap.mo-pc__grid \"The BigMan caseThe BigMan caseOur mark i\"",
+    "msg": "the two columns of the split start 10px apart at the top: a split's columns are top-aligned, 8px either way (it is in a scroll scene: told as a WARN) (SR-8)",
+    "fix": "top-align both columns of the split (align-items: start)",
     "widths": [
      1440
     ],
@@ -297,42 +963,655 @@
    },
    {
     "check": "nav",
-    "where": "header.nav.nav--split > div.wrap.nav__bar > button.nav__toggle",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > button.nav__toggle",
     "msg": "the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge",
     "fix": "start the nav's first item and end its last on the content's two edges",
     "widths": [
      390
     ],
     "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) > h3 \"New phones, sealed from distribution\"",
+    "msg": "a 316x23px tap target: under the 44px a phone needs (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(2) > h3 \"Refurbished phones, graded A to C\"",
+    "msg": "a 316x23px tap target: 0px from the next one (\"WhatsApp\"), so a thumb lands on the wrong one (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "ol.mo-pc__steps > li.mo-pc__step:nth-of-type(2) > p.bm-step__no > span.mo-pc__p-in \"TRAY 02 / 04\"",
+    "msg": "sits across the edge of a panel behind it (inside a held section or scroll scene, whose motion --quick does not check) (and 2 more like it: \"TRAY 03 / 04\", \"TRAY 04 / 04\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#coverage \"Shipping coverage\"",
+    "msg": "pictures, effects and mocks cover 17% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#grades \"Phone grades\"",
+    "msg": "pictures, effects and mocks cover 21% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-styles",
+    "where": "(the page)",
+    "msg": "3 button styles on the page: soft, fill #15181b x5 (\"Get a quote\"); soft, fill #0f7a3a, outline #0f7a3a x3 (\"WhatsApp the desk\"); soft, fill #f1efeb x1 (\"Get a quote\") (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#trade / section#case",
+    "msg": "uneven space at the edge of a band: 48px outside its edge, 97px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#case / section#process",
+    "msg": "uneven space at the edge of a band: 93px outside its edge, 60px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-repeat",
+    "where": "section#process > div.wrap > figure.bm-band > img \"bmt-cargo.webp\"",
+    "msg": "the photograph bmt-cargo.webp is shown 2 times on the page: a picture the visitor has already seen",
+    "fix": "show each photograph once: a different picture of what this section names, or none",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(4) > h3 \"Back-to-back phone deals\"",
+    "msg": "a 246x23px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     320
+    ],
+    "from": "consistency"
    }
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 147,
-   "layout": 11
+   "consistency": 328,
+   "layout": 7
   }
  },
  "open": [
   {
+   "check": "button-styles",
+   "where": "(one screen)",
+   "msg": "3 button styles on one screen: soft, fill #15181b (\"Get a quote\"); soft, fill #0f7a3a, outline #0f7a3a (\"WhatsApp\"); pill, fill #0f7a3a (\"WhatsApp\"); the odd one out: \"WhatsApp\"",
+   "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "button-styles"
+   ],
+   "wheres": [
+    "(one screen)"
+   ]
+  },
+  {
+   "check": "button-styles",
+   "where": "(the page)",
+   "msg": "4 button styles on the page: soft, fill #0f7a3a, outline #0f7a3a x4 (\"WhatsApp\"); soft, fill #15181b x5 (\"Get a quote\"); pill, fill #0f7a3a x1 (\"WhatsApp\"); soft, fill #f1efeb x1 (\"Get a quote\")",
+   "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "button-styles"
+   ],
+   "wheres": [
+    "(the page)"
+   ]
+  },
+  {
+   "check": "same-action",
+   "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--wa \"WhatsApp\"",
+   "msg": "\"WhatsApp\" appears 2 times in different looks: soft, fill #0f7a3a, outline #0f7a3a and pill, fill #0f7a3a",
+   "fix": "draw one action the same way everywhere (only the nav copy may be one size smaller)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "same-action"
+   ],
+   "wheres": [
+    "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--wa \"WhatsApp\""
+   ]
+  },
+  {
+   "check": "copy-headings",
+   "where": "h2#case-h \"The BigMan case\"",
+   "msg": "\"The BigMan case\" names no product, part, place or section (6 headings like it; at most one brand line per page) (and 5 more like it: \"Send your list\", \"Read the quote\", \"We match and grade\", \"It ships\", ...)",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "h2#case-h \"The BigMan case\""
+   ]
+  },
+  {
+   "check": "centre-axis",
+   "where": "main#top > section.hero.bm-hero > div.wrap.bm-hero__inner > p.hero__kicker \"Dubai Free Zone · shipping to 48 countri\"",
+   "msg": "centred text 496px left of the middle of its page (224px against 720px)",
+   "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "centre-axis"
+   ],
+   "wheres": [
+    "main#top > section.hero.bm-hero > div.wrap.bm-hero__inner > p.hero__kicker \"Dubai Free Zone · shipping to 48 countri\""
+   ]
+  },
+  {
+   "check": "centre-axis",
+   "where": "h1#hero-h \"Wholesale phones, shipped from Dubai.\"",
+   "msg": "centred text 239px left of the middle of its page (481px against 720px)",
+   "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "centre-axis"
+   ],
+   "wheres": [
+    "h1#hero-h \"Wholesale phones, shipped from Dubai.\""
+   ]
+  },
+  {
+   "check": "centre-axis",
+   "where": "main#top > section.hero.bm-hero > div.wrap.bm-hero__inner > p.hero__lead \"New, refurbished and used handsets in lo\"",
+   "msg": "centred text 286px left of the middle of its page (434px against 720px)",
+   "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "centre-axis"
+   ],
+   "wheres": [
+    "main#top > section.hero.bm-hero > div.wrap.bm-hero__inner > p.hero__lead \"New, refurbished and used handsets in lo\""
+   ]
+  },
+  {
+   "check": "text-contrast",
+   "where": "section#case > div.wrap.mo-pc__grid > div.mo-pc__text > p.t-label \"The BigMan case\"",
+   "msg": "a caption, label or muted line in #f1efeb on #f1efeb reads 1:1 (needs 4.5:1); 2 like it, like \"How an order runs\"",
+   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-contrast"
+   ],
+   "wheres": [
+    "section#case > div.wrap.mo-pc__grid > div.mo-pc__text > p.t-label \"The BigMan case\""
+   ]
+  },
+  {
+   "check": "text-contrast",
+   "where": "div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(4) > p.bm-step__tray \"The empty tray: an in-port and an out-po\"",
+   "msg": "body text in #f1efeb on #f1efeb reads 1:1 (needs 7:1)",
+   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-contrast"
+   ],
+   "wheres": [
+    "div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(4) > p.bm-step__tray \"The empty tray: an in-port and an out-po\""
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#quote / footer#contact",
+   "msg": "1040px between these sections (never on one screen), +749% against the median 123px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#quote / footer#contact"
+   ]
+  },
+  {
    "check": "photo-upscale",
-   "where": "div.wrap.grid > div.span-6.start-7 > figure.sided.sided--short > img \"img: The cut edge of corrugated board, c\"",
-   "msg": "photo-f139907477-500.webp: 390x259 shown at 342x352, blown up 1.36x",
+   "where": "section#grades > div.wrap.grid > figure.bm-tall.span-6 > img \"img: A dealer checking a boxed handset a\"",
+   "msg": "bmt-warehouse-1024.webp: 662x372 shown at 628x785, blown up 2.11x",
    "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)",
    "widths": [
-    390
+    1440
    ],
    "from": "consistency",
    "ids": [
     "photo-upscale"
    ],
    "wheres": [
-    "div.wrap.grid > div.span-6.start-7 > figure.sided.sided--short > img \"img: The cut edge of corrugated board, c\""
+    "section#grades > div.wrap.grid > figure.bm-tall.span-6 > img \"img: A dealer checking a boxed handset a\""
+   ]
+  },
+  {
+   "check": "empty-area",
+   "where": "section#quote \"Your quote request\"",
+   "msg": "51% of the section is empty: 832px under its last (dd), in its 1620px of rows (WARN over 35%, FAIL over 50%)",
+   "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "empty-area"
+   ],
+   "wheres": [
+    "section#quote \"Your quote request\""
+   ]
+  },
+  {
+   "check": "hero-screen",
+   "where": "main#top > section.hero.bm-hero \"Dubai Free Zone · shipping to 48 countri\"",
+   "msg": "the hero's content is 63px taller than the hero (scrollHeight 963, clientHeight 900): it spills out or scrolls inside it (SR-1)",
+   "fix": "fit the hero's content inside the hero's box: shorten the text or the picture, never let it spill",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-screen"
+   ],
+   "wheres": [
+    "main#top > section.hero.bm-hero \"Dubai Free Zone · shipping to 48 countri\""
+   ]
+  },
+  {
+   "check": "hero-screen",
+   "where": "main#top > section.hero.bm-hero > figure.bm-lede",
+   "msg": "the <figure> lies outside the hero's box (733-943px, the hero 0-900px) (SR-1)",
+   "fix": "fit the hero's content inside the hero's box: shorten the text or the picture, never let it spill",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-screen"
+   ],
+   "wheres": [
+    "main#top > section.hero.bm-hero > figure.bm-lede"
+   ]
+  },
+  {
+   "check": "hero-screen",
+   "where": "main#top > section.hero.bm-hero > figure.bm-lede > img \"A freighter on the apron at dusk, a nett\"",
+   "msg": "\"A freighter on the apron at dusk\" lies outside the hero's box (733-943px, the hero 0-900px) (and 2 more like it: \"Go to the phone lots we \", main#top > section.hero.bm-hero > a.bm-scroll > svg) (SR-1)",
+   "fix": "fit the hero's content inside the hero's box: shorten the text or the picture, never let it spill",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-screen"
+   ],
+   "wheres": [
+    "main#top > section.hero.bm-hero > figure.bm-lede > img \"A freighter on the apron at dusk, a nett\""
+   ]
+  },
+  {
+   "check": "hero-screen",
+   "where": "main#top > section.hero.bm-hero > a.bm-scroll \"Go to the phone lots we trade\"",
+   "msg": "\"Go to the phone lots we trade\" ends at 963px, below the hero's content line at 876px (the 900px screen less 24px) (SR-1)",
+   "fix": "keep the hero's content between the nav and 24px above the fold (and the action bar): shorten the picture or the text; a docked strip 96px at most",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-screen"
+   ],
+   "wheres": [
+    "main#top > section.hero.bm-hero > a.bm-scroll \"Go to the phone lots we trade\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#grades \"Phone gradesEvery unit is tested, IMEI-l\"",
+   "msg": "the section's content does not fit it: its content is 5px taller than the section (scrollHeight 905, clientHeight 900); its lowest content ends 905px below its top, past 828px (the section less 72px of bottom padding); 2 parts lie outside the section's box (SR-2)",
+   "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "section#grades \"Phone gradesEvery unit is tested, IMEI-l\"",
+    "section#grades > div.wrap.grid > figure.bm-tall.span-6"
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#coverage \"Shipping coverageA free-zone desk beside\"",
+   "msg": "the section's content does not fit it: its lowest content ends 887px below its top, past 828px (the section less 72px of bottom padding) (SR-2)",
+   "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "section#coverage \"Shipping coverageA free-zone desk beside\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main#top > section.hero.bm-hero \"Dubai Free Zone · shipping to 48 countri\"",
+   "msg": "the section needs exactly one in-flow child .wrap (it has 3 in-flow children, 1 .wrap) (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main#top > section.hero.bm-hero \"Dubai Free Zone · shipping to 48 countri\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main#top > section.hero.bm-hero > div.wrap.bm-hero__inner \"Dubai Free Zone · shipping to 48 countri\"",
+   "msg": "the hero's .wrap holds 5 children, 0 of them .hero-text: one .hero-text and at most one strip (and 1 more like it: \"WhatsApp\") (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main#top > section.hero.bm-hero > div.wrap.bm-hero__inner \"Dubai Free Zone · shipping to 48 countri\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main#top > section.hero.bm-hero > figure.bm-lede",
+   "msg": "a box runs 0-1440px, outside the container lines of section 1 at 80-1360px: full width is for background layers and grounds only (SR-6)",
+   "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main#top > section.hero.bm-hero > figure.bm-lede"
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div.wrap.bm-hero__inner > ul.bm-facts > li:nth-of-type(1) > span \"units a lot\"",
+   "msg": "1 text block starts on a left line at x 256, 176px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div.wrap.bm-hero__inner > ul.bm-facts > li:nth-of-type(1) > span \"units a lot\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "h1#hero-h \"Wholesale phones,shipped from Dubai.\"",
+   "msg": "the h1 starts 127px right of the container's left: every h1 and h2 starts on it, 2px either way (and 3 more like it: x 205, x 88, x 106) (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "h1#hero-h \"Wholesale phones,shipped from Dubai.\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main#top > section.hero.bm-hero > div.wrap.bm-hero__inner > p.hero__kicker \"Dubai Free Zone · shipping to 48 countri\"",
+   "msg": "\"Dubai Free Zone · shipping to 48\" is set centred across 820px, over half the 1280px container: text that wide is set left (SR-6)",
+   "fix": "set the text left (text-align: start)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main#top > section.hero.bm-hero > div.wrap.bm-hero__inner > p.hero__kicker \"Dubai Free Zone · shipping to 48 countri\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "section#coverage > div.wrap > figure.bm-map > img \"A dotted world map with Dubai marked and\"",
+   "msg": "a <img> over half the container wide runs 310-1130px, not on the container's lines at 80-1360px (and 1 more like it: main#top > section.hero.bm-hero > figure.bm-lede) (SR-6)",
+   "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "section#coverage > div.wrap > figure.bm-map > img \"A dotted world map with Dubai marked and\""
+   ]
+  },
+  {
+   "check": "nav-covers",
+   "where": "footer#contact > a.bm-wa \"WhatsApp\"",
+   "msg": "sits on top of the text \"Every unit is opened, tested and stamped\" while the page scrolls: part of the line shows beside it",
+   "fix": "make the fixed nav one opaque band across the whole screen, or let it scroll away with the page",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "nav-covers"
+   ],
+   "wheres": [
+    "footer#contact > a.bm-wa \"WhatsApp\""
+   ]
+  },
+  {
+   "check": "off-viewport",
+   "where": "header.nav.nav--centre > div.wrap.nav__bar \"Skip to content BigMan Trading Get a quo\"",
+   "msg": "at 320px wide it runs 32px past the screen's right edge (the page is 376px wide and scrolls sideways)",
+   "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+   "widths": [
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-viewport"
+   ],
+   "wheres": [
+    "header.nav.nav--centre > div.wrap.nav__bar \"Skip to content BigMan Trading Get a quo\""
+   ]
+  },
+  {
+   "check": "off-viewport",
+   "where": "div.wrap > ol.bm-rail.grid > li.bm-rail__step.span-3 \"01 Send your list The models, the volume\"",
+   "msg": "at 320px wide it runs 56px past the screen's right edge (the page is 376px wide and scrolls sideways)",
+   "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+   "widths": [
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-viewport"
+   ],
+   "wheres": [
+    "div.wrap > ol.bm-rail.grid > li.bm-rail__step.span-3 \"01 Send your list The models, the volume\""
+   ]
+  },
+  {
+   "check": "off-viewport",
+   "where": "div.wrap > ol.bm-rail.grid > li.bm-rail__step.span-3 \"02 Read the quote Price, incoterm and th\"",
+   "msg": "at 320px wide it runs 56px past the screen's right edge (the page is 376px wide and scrolls sideways)",
+   "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+   "widths": [
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-viewport"
+   ],
+   "wheres": [
+    "div.wrap > ol.bm-rail.grid > li.bm-rail__step.span-3 \"02 Read the quote Price, incoterm and th\""
+   ]
+  },
+  {
+   "check": "off-viewport",
+   "where": "div.wrap > ol.bm-rail.grid > li.bm-rail__step.span-3 \"03 We match and grade Stock found, teste\"",
+   "msg": "at 320px wide it runs 56px past the screen's right edge (the page is 376px wide and scrolls sideways)",
+   "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+   "widths": [
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-viewport"
+   ],
+   "wheres": [
+    "div.wrap > ol.bm-rail.grid > li.bm-rail__step.span-3 \"03 We match and grade Stock found, teste\""
+   ]
+  },
+  {
+   "check": "off-viewport",
+   "where": "div.wrap > ol.bm-rail.grid > li.bm-rail__step.span-3 \"04 It ships Cleared in the free zone and\"",
+   "msg": "at 320px wide it runs 56px past the screen's right edge (the page is 376px wide and scrolls sideways)",
+   "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+   "widths": [
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-viewport"
+   ],
+   "wheres": [
+    "div.wrap > ol.bm-rail.grid > li.bm-rail__step.span-3 \"04 It ships Cleared in the free zone and\""
+   ]
+  },
+  {
+   "check": "off-viewport",
+   "where": "footer#contact > a.bm-wa",
+   "msg": "at 320px wide it runs 32px past the screen's right edge (the page is 376px wide and scrolls sideways)",
+   "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+   "widths": [
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-viewport"
+   ],
+   "wheres": [
+    "footer#contact > a.bm-wa"
+   ]
+  },
+  {
+   "check": "sparse",
+   "where": "#quote section.section \"Your quote requestSend the model\"",
+   "msg": "its content fills 42% of its screen; merge it or give it its visual (0.55 is the aim)",
+   "fix": "fill the section or make it a screen shorter",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "sparse"
+   ],
+   "wheres": [
+    "#quote section.section \"Your quote requestSend the model\""
    ]
   },
   {
    "check": "screen-height",
-   "where": "#trade section.section \"What we tradeNew phones, sealed \"",
-   "msg": "1725px, 2.04 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills",
+   "where": "#trade section.section \"Phone lots we tradeEach line is \"",
+   "msg": "2401px, 2.84 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills",
    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
    "widths": [
     390
@@ -342,7 +1621,71 @@
     "screen-height"
    ],
    "wheres": [
-    "#trade section.section \"What we tradeNew phones, sealed \""
+    "#trade section.section \"Phone lots we tradeEach line is \""
+   ]
+  },
+  {
+   "check": "screen-height",
+   "where": "#case section.section.ground-inverse \"The BigMan caseThe BigMan caseOu\"",
+   "msg": "2457px, 2.91 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills",
+   "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-height"
+   ],
+   "wheres": [
+    "#case section.section.ground-inverse \"The BigMan caseThe BigMan caseOu\""
+   ]
+  },
+  {
+   "check": "neighbour-ground",
+   "where": "#process section.section \"The order processSend a model li\"",
+   "msg": "framed, 92px of #promise section.section.statement \"What we hold toThe grade we writ\"'s ground shows",
+   "fix": "end the ground with the section",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour-ground"
+   ],
+   "wheres": [
+    "#process section.section \"The order processSend a model li\""
+   ]
+  },
+  {
+   "check": "screen-height",
+   "where": "#quote section.section \"Your quote requestSend the model\"",
+   "msg": "1835px, 2.17 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills",
+   "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-height"
+   ],
+   "wheres": [
+    "#quote section.section \"Your quote requestSend the model\""
+   ]
+  },
+  {
+   "check": "hero-fold",
+   "where": "section.hero.bm-hero section.hero.bm-hero \"Dubai Free Zone · shipping to 48\"",
+   "msg": "ends at y 1065, past the fold (844): 1.26 screens tall",
+   "fix": "the hero fills the first screen alone, its button inside it",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-fold"
+   ],
+   "wheres": [
+    "section.hero.bm-hero section.hero.bm-hero \"Dubai Free Zone · shipping to 48\""
    ]
   }
  ],
@@ -350,7 +1693,7 @@
   {
    "check": "phone-number",
    "where": "div.span-6.start-7 > ul.reach > li:nth-of-type(1) > a.link \"+971 56 579 7900\"",
-   "msg": "a phone number in international format: \"+971 56 579 7900\"; a visitor can dial it and reach a stranger (and 2 more like it: div.grid > div.span-6.start-7 > div.socials > a:nth-of-type(1), again here)",
+   "msg": "a phone number in international format: \"+971 56 579 7900\"; a visitor can dial it and reach a stranger (and 9 more like it: div.grid > div.span-6.start-7 > div.socials > a:nth-of-type(3) in its aria-label, header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--wa, section.hero.bm-hero > div.wrap.bm-hero__inner > div.btn-row.bm-hero__cta > a.btn.btn--wa, ...)",
    "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
    "widths": [
     1440
@@ -365,9 +1708,7 @@
    "reason": "the brief gives this number: it is the client's own trading desk line, and the client asked for the same number on every contact point"
   }
  ],
- "warnCount": 18,
- "at": "2026-12-10T17:36:05.696Z",
- "session": "97e06b9e-191e-40bb-ad31-60950b352e65",
- "manual": true,
+ "warnCount": 36,
+ "at": "2026-12-10T21:56:12.399Z",
  "openTold": true
 }

@@ -388,12 +388,12 @@ const LABELS = [
 
 /* the brand's own ramp over the kit's light theme: polished steel, with the open tray in deep tech blue */
 const BRAND = `.iso[data-theme="light"]{
---anatomy-paper:#eef0f6;--anatomy-face:#ffffff;--anatomy-top:#fafbfe;
---anatomy-shade-0:#9aa6b8;--anatomy-shade-1:#b3bdcb;--anatomy-shade-2:#c9d1dd;--anatomy-shade-3:#dde2ea;
---anatomy-lit-top:#f2f6ff;--anatomy-lit-shade:#9db1d6;
---anatomy-hi:#192026;--anatomy-mid:#4e5a68;--anatomy-lo:#7c8a99;--anatomy-faint:#aab4c1;--anatomy-lit:#00244a;
---anatomy-halo:#78819a;--anatomy-halo-opacity:.3;--anatomy-dot:#2f373d;--anatomy-weight:.8px;}
-.iso-solid[data-lit]>.iso-fill{fill:#dfe8f8}
+--anatomy-paper:#f1efeb;--anatomy-face:#fbfaf7;--anatomy-top:#ffffff;
+--anatomy-shade-0:#9a9183;--anatomy-shade-1:#b3ab9e;--anatomy-shade-2:#cac3b8;--anatomy-shade-3:#ded9d1;
+--anatomy-lit-top:#fdf3e8;--anatomy-lit-shade:#c99a68;
+--anatomy-hi:#15181b;--anatomy-mid:#4e4a44;--anatomy-lo:#7d776e;--anatomy-faint:#aaa49a;--anatomy-lit:#b45f23;
+--anatomy-halo:#8a8278;--anatomy-halo-opacity:.3;--anatomy-dot:#2f2b27;--anatomy-weight:.8px;}
+.iso-solid[data-lit]>.iso-fill{fill:#f6e4cf}
 .iso-solid[data-lit]>.iso-edge{stroke-width:1.1px}
 .iso-svg{background:none}`;
 
