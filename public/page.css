@@ -52,13 +52,144 @@ html.loader-off .site-loader { display: none; }
 .bm-mark { display: block; width: 18px; height: 23px; flex: none; }
 .nav__logo .bm-mark { margin-right: 2px; }
 
-/* ---- hero ---- */
-.hero--split .hero__media img { object-position: 46% 42%; }
+/* ---- hero: the client's own cube, drawn, so it fits whole on its own ground ---- */
+.hero__media--case { background: linear-gradient(170deg, var(--surface), var(--bg) 70%); display: grid; place-items: center; }
+.hero--split .hero__media--case { height: 100%; }
+.hero__media--case > img { width: 94%; height: auto; max-height: 100%; object-fit: contain; }
+@media (max-width: 1023px) { .hero--split .hero__media--case { height: auto; aspect-ratio: 4 / 3; } .hero__media--case > img { width: 76%; } }
 
-/* ---- #trade: the four figures of the case, drawn, so they sit on the surface and fit whole ---- */
-[data-moment="pinned-chapters"] .mo-pc__visual.mo-pc__visual--lit { background: var(--surface); }
-[data-moment="pinned-chapters"] .mo-pc__visual.mo-pc__visual--lit > img { object-fit: contain; }
-[data-moment="pinned-chapters"].is-live .mo-pc__visual.mo-pc__visual--lit > img { object-fit: contain; }
+/* ---- the trade lines: one tile, one number, one name. The nav menu and the step rail
+       share it, so the page holds a single card. ---- */
+.bm-line { position: relative; }
+.bm-line__tile {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: var(--r-sm);
+  background: var(--accent); color: var(--accent-ink);
+}
+.bm-line__tile .ic { --ic-s: 22px; }
+.bm-line__no {
+  position: absolute; top: 0; right: 0;
+  font-family: var(--font-display); font-size: var(--t-small); font-variant-numeric: tabular-nums;
+  letter-spacing: .06em; color: var(--muted);
+}
+
+/* ---- the Trade menu: one card per line, its own frame rather than four look-alike boxes ---- */
+.bm-menu-card {
+  display: flex; gap: var(--s-4); align-items: center; text-decoration: none; color: inherit;
+  padding: var(--s-3); border-radius: var(--r-md);
+  background: color-mix(in oklab, var(--p-inv-surface) 72%, transparent);
+  border: 1px solid color-mix(in oklab, var(--p-inv-ink) 12%, transparent);
+  transition: background 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+.bm-menu-card:hover { background: var(--p-inv-surface); border-color: color-mix(in oklab, var(--p-inv-ink) 28%, transparent); transform: translateY(-2px); }
+.bm-menu-card__thumb {
+  position: relative; flex: none; width: 86px; aspect-ratio: 4 / 3; border-radius: var(--r-sm);
+  overflow: hidden; background: var(--p-inv-bg);
+}
+.bm-menu-card__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bm-menu-card__thumb .bm-chip { position: absolute; left: 6px; bottom: 6px; width: 24px; height: 24px; }
+.bm-menu-card__thumb .bm-chip .ic { --ic-s: 14px; }
+.bm-menu-card__body { display: grid; gap: 4px; min-width: 0; }
+.bm-menu-card__head { font-family: var(--font-display); font-size: var(--t-card); line-height: 1.2; }
+.bm-menu-card__head b { font-weight: 500; font-variant-numeric: tabular-nums; opacity: .55; margin-right: .5em; }
+.bm-menu-card__sub { font-size: var(--t-small); opacity: .82; }
+@media (max-width: 1023px) { .bm-menu-card__thumb { display: none; } }
+
+/* ---- #trade: a card cluster per line, the way the brand's own reel reads: the
+       photograph, the ring of its mark, the figure the desk quotes against ---- */
+.bm-cluster { position: relative; overflow: hidden; background: var(--surface); isolation: isolate; }
+.bm-cluster__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bm-cluster__glow {
+  position: absolute; z-index: 2; left: 50%; top: 50%; width: 120%; aspect-ratio: 1; translate: -50% -50%;
+  border-radius: 50%; background: radial-gradient(circle, color-mix(in oklab, var(--p-accent) 38%, transparent) 0%, transparent 62%);
+  pointer-events: none;
+}
+.bm-cluster__ring {
+  position: absolute; z-index: 3; left: 50%; top: 50%; height: 64%; width: auto; aspect-ratio: 1; translate: -50% -50%;
+  border: 1px dashed color-mix(in oklab, var(--p-inv-ink) 42%, transparent); border-radius: 50%;
+  rotate: 0deg; transition: rotate 700ms cubic-bezier(.22, 1, .36, 1); pointer-events: none;
+}
+.bm-cluster__ring { --turn: 0deg; rotate: var(--turn); }
+.bm-cluster__ring[data-turn="1"] { --turn: -90deg; }
+.bm-cluster__ring[data-turn="2"] { --turn: -180deg; }
+.bm-cluster__ring[data-turn="3"] { --turn: -270deg; }
+/* the four lines ride the ring; the one being read swings to the top and lights up */
+.bm-orbit {
+  position: absolute; width: 38px; height: 38px; display: grid; place-items: center;
+  border-radius: 999px; background: var(--p-inv-surface); color: var(--p-inv-muted);
+  box-shadow: 0 6px 18px rgb(0 0 0 / .28);
+  rotate: calc(-1 * var(--turn));
+  transition: rotate 700ms cubic-bezier(.22, 1, .36, 1), background 400ms ease, color 400ms ease, scale 400ms ease;
+}
+.bm-orbit .ic { --ic-s: 18px; }
+.bm-orbit[data-on] { background: var(--p-inv-ink); color: var(--p-inv-bg); scale: 1.12; }
+.bm-orbit:nth-child(1) { top: -19px; left: calc(50% - 19px); }
+.bm-orbit:nth-child(2) { right: -19px; top: calc(50% - 19px); }
+.bm-orbit:nth-child(3) { bottom: -19px; left: calc(50% - 19px); }
+.bm-orbit:nth-child(4) { left: -19px; top: calc(50% - 19px); }
+.bm-cluster .ly-float { z-index: 4; }
+.bm-chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; flex: none; border-radius: var(--r-sm);
+  background: var(--accent); color: var(--accent-ink);
+}
+.bm-chip .ic { --ic-s: 16px; }
+.bm-step__no {
+  font-family: var(--font-display); font-size: var(--t-small); font-variant-numeric: tabular-nums;
+  letter-spacing: .08em; color: var(--muted); margin: 0 0 var(--s-2);
+}
+@media (prefers-reduced-motion: reduce) { .bm-cluster__ring, .bm-orbit { transition: none; } }
+
+/* ---- #process: the four steps on one rail ---- */
+.bm-rail { list-style: none; margin: var(--s-9) 0 0; padding: 0; }
+.bm-rail__step {
+  position: relative; display: grid; gap: var(--s-4); align-content: start;
+  border-top: 1px solid var(--line-strong); padding-top: var(--s-6);
+}
+.bm-rail__step h3 { margin: 0; }
+.bm-rail__step p { margin: 0; color: var(--muted); }
+.bm-rail__meta {
+  display: flex; flex-wrap: wrap; gap: var(--s-2);
+  list-style: none; margin: var(--s-2) 0 0; padding: 0;
+}
+.bm-rail__meta li {
+  border: 1px solid var(--line-strong); border-radius: var(--r-sm);
+  padding: 4px 10px; font-size: var(--t-small); color: var(--muted);
+}
+@media (max-width: 767px) { .bm-rail { gap: var(--s-6); margin-top: var(--s-7); } }
+
+/* ---- #promise on the inverse ground ---- */
+.bm-promise { background: var(--bg); color: var(--ink); }
+.bm-promise .wrap { display: grid; align-content: center; min-height: calc(var(--ly-fit, 708px) - var(--s-9)); }
+.bm-promise .mo-wh__text { margin-bottom: var(--s-8); }
+.bm-hold { margin: var(--s-9) 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-7); border-top: 1px solid var(--line-strong); padding-top: var(--s-6); }
+.bm-hold > div { min-width: 0; }
+.bm-hold dt { font-family: var(--font-display); font-size: clamp(26px, 2.2vw, 38px); line-height: 1; letter-spacing: var(--display-tracking); }
+.bm-hold dd { margin: var(--s-3) 0 0; color: var(--muted); font-size: var(--t-small); }
+@media (max-width: 767px) { .bm-hold { grid-template-columns: 1fr; gap: var(--s-5); } }
+
+/* ---- #coverage: the map, drawn from Natural Earth land ---- */
+.bm-map { margin: var(--s-8) 0; display: grid; place-items: center; }
+.bm-map > img { display: block; width: 100%; max-width: 980px; height: auto; }
+
+.bm-rows--2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-8); }
+@media (max-width: 767px) { .bm-rows--2 { grid-template-columns: 1fr; } }
+
+/* ---- WhatsApp: the desk's own line, in its own colour, as a button and as the one
+       thing that stays on screen ---- */
+.btn--wa { background: #1faf54; color: #fff; border-color: #1faf54; }
+.btn--wa:hover { background: #198f45; border-color: #198f45; }
+.btn--wa .ic { --ic-s: 18px; margin-right: 8px; }
+.bm-wa {
+  position: fixed; z-index: 70; right: var(--s-5); bottom: var(--s-5);
+  display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 20px;
+  border-radius: 999px; background: #1faf54; color: #fff; text-decoration: none;
+  font-weight: 500; box-shadow: 0 10px 30px rgba(25, 32, 38, .28);
+  transition: transform 160ms ease, background 160ms ease;
+}
+.bm-wa:hover { background: #198f45; transform: translateY(-2px); }
+.bm-wa .ic { --ic-s: 22px; }
+@media (max-width: 767px) { .bm-wa__word { display: none; } .bm-wa { padding: 0; width: 52px; justify-content: center; } }
 
 /* ---- rows: a second line under the name (as the kit's own demos set it) ---- */
 .rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
@@ -100,4 +231,5 @@ html.loader-off .site-loader { display: none; }
   html [data-moment="pinned-chapters"]:not(.is-live) .mo-pc__steps { gap: 18px; }
   html [data-moment="pinned-chapters"] .mo-pc__visual { margin-top: 8px; }
   .sided--short { height: 352px; aspect-ratio: auto; }
+  .bm-rail__step { padding-top: var(--s-4); }
 }

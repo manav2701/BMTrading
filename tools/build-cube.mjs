@@ -35,12 +35,13 @@ const FRONT = CASE.x + CASE.w;                           // the face the trays l
 const trayZ = (i) => BASE + PLINTH + TRAY_H * (3 - i);   // tray 0 is the top one
 const trayPlan = (slide) => ({ x: CASE.x + 4 + slide, y: CASE.y + 5, w: CASE.w - 8, d: CASE.d - 10, r: 3 });
 
-const P = k.fitProjection(
+let P = k.fitProjection(
   [
     ...k.boxCorners(PAL, 0, 0),
     ...k.boxCorners(CASE, BASE, CASE_TOP),
     [FRONT + OUT + 10, CASE.y, BASE + PLINTH],
     [FRONT + OUT + 10, CASE.y + CASE.d, BASE + PLINTH + TRAY_H],
+    [0, 0, CASE_TOP + 2 + 42],
   ],
   W, H, { pad: 26, azimuth: 45, elevation: 31 },
 );
@@ -107,17 +108,60 @@ function shellBack() {
   return out.join("");
 }
 
-function lid(litTop) {
-  const z = BASE + PLINTH + TRAY_H * 4;
+/* ---------- the BM monogram: letters that stand up off the lid ----------
+   Each bar of each letter is its own box, standing in the x-z plane with its
+   thickness in y, so the badge reads upright instead of sheared flat. */
+const GL_H = 42;          // cap height
+const GL_BAR = 6;       // stroke
+const GL_TH = 4;          // how thick the letters are
+const B_W = 24;
+const M_W = 28;
+const GL_GAP = 7;
+const GL_TOTAL = B_W + GL_GAP + M_W;
+const PLINTH_T = 2;
+/* [u0, u1, v0, v1] in letter space: u along the baseline, v up. The bars are cut so no two
+   of them share both an x range and a height: that way painting them left to right is right. */
+const B_BARS = [
+  [0, GL_BAR, 0, GL_H],
+  [GL_BAR, B_W, GL_H - GL_BAR, GL_H],
+  [GL_BAR, B_W - 2, (GL_H - GL_BAR) / 2, (GL_H + GL_BAR) / 2],
+  [GL_BAR, B_W, 0, GL_BAR],
+  [B_W - GL_BAR, B_W, (GL_H + GL_BAR) / 2, GL_H - GL_BAR],
+  [B_W - GL_BAR, B_W, GL_BAR, (GL_H - GL_BAR) / 2],
+];
+const M_BARS = [
+  [0, GL_BAR, 0, GL_H],
+  [GL_BAR, M_W - GL_BAR, GL_H - GL_BAR, GL_H],
+  [(M_W - GL_BAR) / 2, (M_W + GL_BAR) / 2, GL_H * 0.34, GL_H - GL_BAR],
+  [M_W - GL_BAR, M_W, 0, GL_H],
+];
+function monogram(deck) {
+  const ox = -GL_TOTAL / 2;
+  const y0 = -GL_TH / 2;
+  const bars = [
+    ...B_BARS,
+    ...M_BARS.map(([a, b, c, d]) => [a + B_W + GL_GAP, b + B_W + GL_GAP, c, d]),
+  ];
+  // far first: along x for the depth, then up the letter where two bars stand in one column
+  bars.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1]) || a[2] - b[2]);
+  const out = [
+    S(slab({ x: ox - 5, y: y0 - 4.5, w: GL_TOTAL + 10, d: GL_TH + 9, r: 1.6 }, deck, PLINTH_T, 3, 0.4), { tone: "mid", crease: "faint" }),
+  ];
+  for (const [u0, u1, v0, v1] of bars) {
+    out.push(S(slab({ x: ox + u0, y: y0, w: u1 - u0, d: GL_TH, r: 0.5 }, deck + PLINTH_T + v0, v1 - v0, 2, 0.35), { tone: "hi", lit: true, crease: "faint" }));
+  }
+  return out.join("");
+}
+
+function lid(litTop, lift = 0) {
+  const z = BASE + PLINTH + TRAY_H * 4 + lift;
   const out = [];
   out.push(S(slab(CASE, z, LID, 6, 0.9), { tone: "hi", lit: litTop }));
   // the logo's own top: a square groove, then the diamond inside it
   out.push(L(k.planOutline(k.insetPlan(CASE, 11), z + LID, P, 2), { tone: "lo" }));
   const t = z + LID;
   // the logo's own top: a stepped square pocket with a raised boss in the middle
-  out.push(S(slab({ x: -32, y: -32, w: 64, d: 64, r: 2 }, t - 2.4, 2.4, 2, 0.5), { tone: "mid", crease: "faint" }));
-  out.push(L(k.planOutline({ x: -24, y: -24, w: 48, d: 48, r: 1.5 }, t - 2.4, P, 2), { tone: "lo" }));
-  out.push(S(slab({ x: -11, y: -11, w: 22, d: 22, r: 1.5 }, t - 2.4, 3.6, 2, 0.4), { tone: "hi" }));
+  out.push(monogram(t));
   // four lid screws
   for (const [x, y] of byDepth(k.corners(CASE, 17))) {
     out.push(L(k.ring(x, y, 2.2, t, P, 12), { tone: "lo" }));
@@ -199,13 +243,30 @@ function contentRefurb(slide, lit) {
   const pw = 24, pd = 48;
   const seats = [[plan.x + 10, plan.y + 7], [plan.x + 40, plan.y + 7], [plan.x + 70, plan.y + 7]];
   for (const [x, y] of byDepth(seats)) {
+    const open = seats.indexOf(seats.find(([sx]) => sx === x)) === 1;
     out.push(S(slab({ x, y, w: pw, d: pd, r: 2.6 }, z, 2.6, 6, 0.4), { tone: "mid", lit }));
-    out.push(S(slab({ x: x + 2.5, y: y + 4, w: pw - 5, d: pd - 20, r: 1 }, z + 2.6, 0.7, 4, 0.2), { tone: "hi", crease: "none" }));
-    out.push(L(k.planOutline({ x: x + 4.5, y: y + 7, w: pw - 9, d: 12, r: 0.6 }, z + 3.3, P, 2), { tone: "lo" }));
-    out.push(D([at([x + pw / 2, y + pd - 8, z + 2.6]), at([x + pw / 2 - 5, y + pd - 8, z + 2.6]), at([x + pw / 2 + 5, y + pd - 8, z + 2.6])], { size: 0.4, tone: "lo" }));
+    if (open) {
+      // the one on the bench is apart: the board bare, the battery out beside it
+      out.push(S(slab({ x: x + 2.5, y: y + 4, w: pw - 5, d: pd - 20, r: 1 }, z + 2.6, 0.7, 4, 0.2), { tone: "hi", crease: "none" }));
+      out.push(L(k.planOutline({ x: x + 4.5, y: y + 7, w: pw - 9, d: 12, r: 0.6 }, z + 3.3, P, 2), { tone: "lo" }));
+      out.push(D([at([x + pw / 2, y + pd - 8, z + 2.6]), at([x + pw / 2 - 5, y + pd - 8, z + 2.6]), at([x + pw / 2 + 5, y + pd - 8, z + 2.6])], { size: 0.4, tone: "lo" }));
+    } else {
+      out.push(phoneFace(x, y, pw, pd, z + 2.6, lit));
+    }
     // the battery-health card tucked at the foot
     out.push(S(slab({ x: x + 3, y: y - 5.5, w: pw - 6, d: 4.5, r: 0.5 }, z, 0.6, 3, 0.2), { tone: "lo", crease: "none" }));
   }
+  return out.join("");
+}
+
+function phoneFace(x, y, w, d, z, lit) {
+  // what makes a slab read as a handset: the glass, the camera island and the speaker slot
+  const out = [];
+  out.push(S(slab({ x: x + 1.8, y: y + 2.2, w: w - 3.6, d: d - 4.4, r: 1.8 }, z, 0.35, 4, 0.15), { tone: "hi", lit, crease: "none" }));
+  out.push(L(k.planOutline({ x: x + 1.8, y: y + 2.2, w: w - 3.6, d: d - 4.4, r: 1.8 }, z + 0.35, P, 2), { tone: "faint" }));
+  out.push(S(slab({ x: x + 3.2, y: y + d - 11.5, w: 7.6, d: 7.6, r: 1.4 }, z + 0.35, 0.9, 3, 0.2), { tone: "mid" }));
+  out.push(D([at([x + 5.4, y + d - 9.3, z + 1.25]), at([x + 7.6, y + d - 7.1, z + 1.25])], { size: 0.5, tone: "lo" }));
+  out.push(L(k.lineOnTop([x + w / 2 - 3, y + d - 3.4], [x + w / 2 + 3, y + d - 3.4], z + 0.35, P), { tone: "faint" }));
   return out.join("");
 }
 
@@ -219,6 +280,7 @@ function contentUsed(slide, lit) {
     for (let i = 0; i < n; i++) {
       const off = (i % 2 ? 1.6 : -1.1) * (i / 2);
       out.push(S(slab({ x: x + off, y: y + off * 0.6, w: 24, d: 46, r: 2.4 }, z + i * 2.4, 2.2, 6, 0.35), { tone: i === n - 1 ? "mid" : "lo", lit: lit && i === n - 1 }));
+      if (i === n - 1) out.push(phoneFace(x + off, y + off * 0.6, 24, 46, z + i * 2.4 + 2.2, lit));
     }
     // the grade stamp on the tray floor in front of the pile
     out.push(S(slab({ x: x + 5, y: y - 7, w: 13, d: 5, r: 0.6 }, z, 0.6, 3, 0.2), { tone: "lo", crease: "none" }));
@@ -278,6 +340,45 @@ function pose(open) {
   });
 }
 
+/* ---------- the hero pose: the case opening into its parts, the way the logo does ---------- */
+const LIFT = 46;
+const HERO_H = 620;
+
+function poseHero() {
+  P = k.fitProjection(
+    [
+      ...k.boxCorners(PAL, 0, 0),
+      ...k.boxCorners(CASE, BASE, CASE_TOP + LIFT + LID),
+      [FRONT + OUT + 12, CASE.y, BASE + PLINTH],
+      [FRONT + OUT + 12, CASE.y + CASE.d, BASE + PLINTH + TRAY_H],
+    ],
+    W, HERO_H, { pad: 24, azimuth: 45, elevation: 30 },
+  );
+  const slides = [OUT, 0, Math.round(OUT * 0.42), 0];
+  const body = [];
+  body.push(pallet());
+  body.push(plinth());
+  body.push(shellBack());
+  body.push(posts(true));
+  for (let i = 3; i >= 0; i--) {
+    body.push(trayBody(i, slides[i], i === 0));
+    body.push(CONTENT[i](slides[i], i === 0));
+    body.push(trayFront(i, slides[i], i === 0));
+  }
+  body.push(posts(false));
+  // the lid floats above, on four guide lines: the cube coming apart into what it holds
+  const zTop = BASE + PLINTH + TRAY_H * 4;
+  for (const [x, y] of k.corners(CASE, 7)) {
+    body.push(L(k.rise([x, y], zTop + 2, zTop + LIFT - 2, P), { tone: "faint", dotted: true }));
+  }
+  body.push(lid(true, LIFT));
+  return k.figureSvg({
+    width: W, height: HERO_H, className: "bm-case bm-case--hero",
+    label: "The BigMan case opening: its lid lifted clear on four guide lines, its top tray run out with sealed phone boxes in it, a second tray half out",
+    body,
+  });
+}
+
 const LABELS = [
   "A shipping case on a pallet, its top tray drawn out and holding six sealed phone boxes under seal strips",
   "The same case with its second tray out: three opened phones on a bench tray beside a rail of driver bits",
@@ -297,15 +398,19 @@ const BRAND = `.iso[data-theme="light"]{
 .iso-svg{background:none}`;
 
 const FILES = ["case-new", "case-refurbished", "case-used", "case-back-to-back"];
+const dress = (svg) => svg.replace("<svg ", '<svg xmlns:xlink="http://www.w3.org/1999/xlink" ')
+  .replace(/^(<svg[^>]*>)/, `$1<style>${k.ISO_CSS}${BRAND}</style>`)
+  .replace(/class="iso-svg (bm-case[^"]*)"/, 'class="iso-svg iso $1" data-theme="light"');
 const dir = join(HERE, "..", "public", "assets", "iso");
 const sizes = [];
 for (let i = 0; i < 4; i++) {
-  const svg = pose(i).replace(
-    "<svg ",
-    '<svg xmlns:xlink="http://www.w3.org/1999/xlink" ',
-  ).replace(/^(<svg[^>]*>)/, `$1<style>${k.ISO_CSS}${BRAND}</style>`)
-    .replace('class="iso-svg bm-case"', 'class="iso-svg iso bm-case" data-theme="light"');
+  const svg = dress(pose(i));
   writeFileSync(join(dir, FILES[i] + ".svg"), svg);
   sizes.push(FILES[i] + " " + Math.round(svg.length / 1024) + "KB");
+}
+{
+  const svg = dress(poseHero());
+  writeFileSync(join(dir, "case-hero.svg"), svg);
+  sizes.push("case-hero " + Math.round(svg.length / 1024) + "KB");
 }
 console.log("wrote", sizes.join(", "));

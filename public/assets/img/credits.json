@@ -1,343 +1,384 @@
-{
- "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
- "photos": [
-  {
-   "file": "photo-f129470457.webp",
-   "files": [
-    "photo-f129470457-500.webp",
-    "photo-f129470457-960.webp",
-    "photo-f129470457.webp"
-   ],
-   "id": "f129470457",
-   "alt": "Smartphone display screen",
-   "by": "Skitterphoto",
-   "licence": "CC0",
-   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "page": "https://commons.wikimedia.org/wiki/File:Smartphone_display_screen.jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
-   "file": "photo-f49339915.webp",
-   "files": [
-    "photo-f49339915-500.webp",
-    "photo-f49339915-960.webp",
-    "photo-f49339915.webp"
-   ],
-   "id": "f49339915",
-   "alt": "5 different Smartphones",
-   "by": "Kskhh",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:5_different_Smartphones.jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
-   "file": "photo-f116899833.webp",
-   "files": [
-    "photo-f116899833-500.webp",
-    "photo-f116899833-960.webp",
-    "photo-f116899833.webp"
-   ],
-   "id": "f116899833",
-   "alt": "Leaflet at Narita arrival. Requirement to have a smartphone to enter Japan during COVID-19 pandemic",
-   "by": "Syced",
-   "licence": "CC0",
-   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "page": "https://commons.wikimedia.org/wiki/File:Leaflet_at_Narita_arrival._Requirement_to_have_a_smartphone_to_enter_Japan_during_COVID-19_pandemic.jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
-   "file": "photo-f97802611.webp",
-   "files": [
-    "photo-f97802611-500.webp",
-    "photo-f97802611-960.webp",
-    "photo-f97802611.webp"
-   ],
-   "id": "f97802611",
-   "alt": "Repair Lab (48115819418)",
-   "by": "Redaktion NdW",
-   "licence": "CC BY 2.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Repair_Lab_(48115819418).jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
-   "file": "photo-f64401160.webp",
-   "files": [
-    "photo-f64401160-500.webp",
-    "photo-f64401160-960.webp",
-    "photo-f64401160.webp"
-   ],
-   "id": "f64401160",
-   "alt": "Réparateur-dépanneur de téléphones mobiles 1",
-   "by": "Karim Diarra",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:R%C3%A9parateur-d%C3%A9panneur_de_t%C3%A9l%C3%A9phones_mobiles_1.jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
-   "file": "photo-f143046850-960.webp",
-   "files": [
-    "photo-f143046850-500.webp",
-    "photo-f143046850-960.webp"
-   ],
-   "id": "f143046850",
-   "alt": "Bicycle repair station (LRM 20230516 184201)",
-   "by": "Matti Blume",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
-   "page": "https://commons.wikimedia.org/wiki/File:Bicycle_repair_station_(LRM_20230516_184201).jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
-   "file": "photo-f82825944.webp",
-   "files": [
-    "photo-f82825944-500.webp",
-    "photo-f82825944-960.webp",
-    "photo-f82825944.webp"
-   ],
-   "id": "f82825944",
-   "alt": "Vos Logistics cargo truck warehouse Oss",
-   "by": "Joyce Roosenhart",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Vos_Logistics_cargo_truck_warehouse_Oss.jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
-   "file": "photo-f96188891.webp",
-   "files": [
-    "photo-f96188891-500.webp",
-    "photo-f96188891-960.webp",
-    "photo-f96188891.webp"
-   ],
-   "id": "f96188891",
-   "alt": "Autodoc Logistics Warehouse in Stettin",
-   "by": "Autodoc GmbH",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Autodoc_Logistics_Warehouse_in_Stettin.jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
-   "file": "photo-f151128432.webp",
-   "files": [
-    "photo-f151128432-500.webp",
-    "photo-f151128432-960.webp",
-    "photo-f151128432.webp"
-   ],
-   "id": "f151128432",
-   "alt": "ID Logistics Bollène- ITM- 20240430 180220",
-   "by": "RhôneA7",
-   "licence": "CC BY 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:ID_Logistics_Boll%C3%A8ne-_ITM-_20240430_180220.jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
-   "file": "photo-f9436500-960.webp",
-   "files": [
-    "photo-f9436500-500.webp",
-    "photo-f9436500-960.webp"
-   ],
-   "id": "f9436500",
-   "alt": "Modern warehouse with pallet rack storage system",
-   "by": "Axisadman",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Modern_warehouse_with_pallet_rack_storage_system.jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
-   "file": "photo-f64472258.webp",
-   "files": [
-    "photo-f64472258-500.webp",
-    "photo-f64472258-960.webp",
-    "photo-f64472258.webp"
-   ],
-   "id": "f64472258",
-   "alt": "Forklift Operator Smile",
-   "by": "Marius140%",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Forklift_Operator_Smile.jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
-   "file": "photo-f4933544.webp",
-   "files": [
-    "photo-f4933544-500.webp",
-    "photo-f4933544-960.webp",
-    "photo-f4933544.webp"
-   ],
-   "id": "f4933544",
-   "alt": "Turkish air force transall c-160d followmecar arp",
-   "by": "Adrian Pingstone",
-   "licence": "Public domain",
-   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-   "page": "https://commons.wikimedia.org/wiki/File:Turkish_air_force_transall_c-160d_followmecar_arp.jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
-   "file": "photo-f98553589.webp",
-   "files": [
-    "photo-f98553589-500.webp",
-    "photo-f98553589-960.webp",
-    "photo-f98553589.webp"
-   ],
-   "id": "f98553589",
-   "alt": "Qatar Air Cargo plane 05-01-2021",
-   "by": "LN9267",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Qatar_Air_Cargo_plane_05-01-2021.jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
-   "file": "photo-f16007442-960.webp",
-   "files": [
-    "photo-f16007442-500.webp",
-    "photo-f16007442-960.webp"
-   ],
-   "id": "f16007442",
-   "alt": "Electronics workbench",
-   "by": "James Bastow",
-   "licence": "CC BY-SA 2.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Electronics_workbench.jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
-   "file": "photo-f83371901.webp",
-   "files": [
-    "photo-f83371901-500.webp",
-    "photo-f83371901-960.webp",
-    "photo-f83371901.webp"
-   ],
-   "id": "f83371901",
-   "alt": "Mt. Vernon, MO - workbench with equipment (15109792821)",
-   "by": "LWYang from USA",
-   "licence": "CC BY 2.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Mt._Vernon,_MO_-_workbench_with_equipment_(15109792821).jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
-   "file": "photo-f147971222.webp",
-   "files": [
-    "photo-f147971222-500.webp",
-    "photo-f147971222-960.webp",
-    "photo-f147971222.webp"
-   ],
-   "id": "f147971222",
-   "alt": "Olkiluoto Nuclear Power Plant production",
-   "by": "Antti Leppänen",
-   "licence": "CC BY 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Olkiluoto_Nuclear_Power_Plant_production.jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
-   "file": "photo-f50381862.webp",
-   "files": [
-    "photo-f50381862-500.webp",
-    "photo-f50381862-960.webp",
-    "photo-f50381862.webp"
-   ],
-   "id": "f50381862",
-   "alt": "Smartphone cracked screen",
-   "by": "Sygmoral",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Smartphone_cracked_screen.jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
-   "file": "photo-f85105135-500.webp",
-   "files": [
-    "photo-f85105135-500.webp"
-   ],
-   "id": "f85105135",
-   "alt": "Motorola cell phone disassembly 4",
-   "by": "GALAXY 2018 A7",
-   "licence": "CC0",
-   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "page": "https://commons.wikimedia.org/wiki/File:Motorola_cell_phone_disassembly_4.jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
-   "file": "photo-f139907477-960.webp",
-   "files": [
-    "photo-f139907477-500.webp",
-    "photo-f139907477-960.webp"
-   ],
-   "id": "f139907477",
-   "alt": "Cardboard boxes by Henry Söderlund",
-   "by": "Henry Söderlund",
-   "licence": "CC BY 2.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Cardboard_boxes_by_Henry_S%C3%B6derlund.jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
-   "file": "photo-f68525073.webp",
-   "files": [
-    "photo-f68525073-500.webp",
-    "photo-f68525073-960.webp",
-    "photo-f68525073.webp"
-   ],
-   "id": "f68525073",
-   "alt": "Automatisches Kleinteilelager Kühllager",
-   "by": "Gilgen Logistics AG",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Automatisches_Kleinteilelager_K%C3%BChllager.jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
-   "file": "photo-f61463658-960.webp",
-   "files": [
-    "photo-f61463658-500.webp",
-    "photo-f61463658-960.webp"
-   ],
-   "id": "f61463658",
-   "alt": "Vollautomatisches Hochregallager für Europaletten",
-   "by": "Logistiksysteme",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Vollautomatisches_Hochregallager_f%C3%BCr_Europaletten.jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
-   "file": "photo-f52099254.webp",
-   "files": [
-    "photo-f52099254-500.webp",
-    "photo-f52099254-960.webp",
-    "photo-f52099254.webp"
-   ],
-   "id": "f52099254",
-   "alt": "Cargo terminal at Hamad Airport, May 2014",
-   "by": "Chris Hoare",
-   "licence": "CC BY 2.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Cargo_terminal_at_Hamad_Airport,_May_2014.jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
-   "file": "photo-f8366591.webp",
-   "files": [
-    "photo-f8366591-500.webp",
-    "photo-f8366591-960.webp",
-    "photo-f8366591.webp"
-   ],
-   "id": "f8366591",
-   "alt": "Hongkong Chek Lap Kok Airport 4",
-   "by": "Brücke-Osteuropa",
-   "licence": "Public domain",
-   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-   "page": "https://commons.wikimedia.org/wiki/File:Hongkong_Chek_Lap_Kok_Airport_4.JPG",
-   "source": "Wikimedia Commons"
-  }
- ]
-}
+[
+ {
+  "file": "photo-f129470457.webp",
+  "files": [
+   "photo-f129470457-500.webp",
+   "photo-f129470457-960.webp",
+   "photo-f129470457.webp"
+  ],
+  "id": "f129470457",
+  "alt": "Smartphone display screen",
+  "by": "Skitterphoto",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Smartphone_display_screen.jpg",
+  "source": "Wikimedia Commons"
+ },
+ {
+  "file": "photo-f49339915.webp",
+  "files": [
+   "photo-f49339915-500.webp",
+   "photo-f49339915-960.webp",
+   "photo-f49339915.webp"
+  ],
+  "id": "f49339915",
+  "alt": "5 different Smartphones",
+  "by": "Kskhh",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:5_different_Smartphones.jpg",
+  "source": "Wikimedia Commons"
+ },
+ {
+  "file": "photo-f116899833.webp",
+  "files": [
+   "photo-f116899833-500.webp",
+   "photo-f116899833-960.webp",
+   "photo-f116899833.webp"
+  ],
+  "id": "f116899833",
+  "alt": "Leaflet at Narita arrival. Requirement to have a smartphone to enter Japan during COVID-19 pandemic",
+  "by": "Syced",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Leaflet_at_Narita_arrival._Requirement_to_have_a_smartphone_to_enter_Japan_during_COVID-19_pandemic.jpg",
+  "source": "Wikimedia Commons"
+ },
+ {
+  "file": "photo-f97802611.webp",
+  "files": [
+   "photo-f97802611-500.webp",
+   "photo-f97802611-960.webp",
+   "photo-f97802611.webp"
+  ],
+  "id": "f97802611",
+  "alt": "Repair Lab (48115819418)",
+  "by": "Redaktion NdW",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Repair_Lab_(48115819418).jpg",
+  "source": "Wikimedia Commons"
+ },
+ {
+  "file": "photo-f64401160.webp",
+  "files": [
+   "photo-f64401160-500.webp",
+   "photo-f64401160-960.webp",
+   "photo-f64401160.webp"
+  ],
+  "id": "f64401160",
+  "alt": "Réparateur-dépanneur de téléphones mobiles 1",
+  "by": "Karim Diarra",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:R%C3%A9parateur-d%C3%A9panneur_de_t%C3%A9l%C3%A9phones_mobiles_1.jpg",
+  "source": "Wikimedia Commons"
+ },
+ {
+  "file": "photo-f143046850-960.webp",
+  "files": [
+   "photo-f143046850-500.webp",
+   "photo-f143046850-960.webp"
+  ],
+  "id": "f143046850",
+  "alt": "Bicycle repair station (LRM 20230516 184201)",
+  "by": "Matti Blume",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Bicycle_repair_station_(LRM_20230516_184201).jpg",
+  "source": "Wikimedia Commons"
+ },
+ {
+  "file": "photo-f82825944.webp",
+  "files": [
+   "photo-f82825944-500.webp",
+   "photo-f82825944-960.webp",
+   "photo-f82825944.webp"
+  ],
+  "id": "f82825944",
+  "alt": "Vos Logistics cargo truck warehouse Oss",
+  "by": "Joyce Roosenhart",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vos_Logistics_cargo_truck_warehouse_Oss.jpg",
+  "source": "Wikimedia Commons"
+ },
+ {
+  "file": "photo-f96188891.webp",
+  "files": [
+   "photo-f96188891-500.webp",
+   "photo-f96188891-960.webp",
+   "photo-f96188891.webp"
+  ],
+  "id": "f96188891",
+  "alt": "Autodoc Logistics Warehouse in Stettin",
+  "by": "Autodoc GmbH",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Autodoc_Logistics_Warehouse_in_Stettin.jpg",
+  "source": "Wikimedia Commons"
+ },
+ {
+  "file": "photo-f151128432.webp",
+  "files": [
+   "photo-f151128432-500.webp",
+   "photo-f151128432-960.webp",
+   "photo-f151128432.webp"
+  ],
+  "id": "f151128432",
+  "alt": "ID Logistics Bollène- ITM- 20240430 180220",
+  "by": "RhôneA7",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:ID_Logistics_Boll%C3%A8ne-_ITM-_20240430_180220.jpg",
+  "source": "Wikimedia Commons"
+ },
+ {
+  "file": "photo-f9436500-960.webp",
+  "files": [
+   "photo-f9436500-500.webp",
+   "photo-f9436500-960.webp"
+  ],
+  "id": "f9436500",
+  "alt": "Modern warehouse with pallet rack storage system",
+  "by": "Axisadman",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Modern_warehouse_with_pallet_rack_storage_system.jpg",
+  "source": "Wikimedia Commons"
+ },
+ {
+  "file": "photo-f64472258.webp",
+  "files": [
+   "photo-f64472258-500.webp",
+   "photo-f64472258-960.webp",
+   "photo-f64472258.webp"
+  ],
+  "id": "f64472258",
+  "alt": "Forklift Operator Smile",
+  "by": "Marius140%",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Forklift_Operator_Smile.jpg",
+  "source": "Wikimedia Commons"
+ },
+ {
+  "file": "photo-f4933544.webp",
+  "files": [
+   "photo-f4933544-500.webp",
+   "photo-f4933544-960.webp",
+   "photo-f4933544.webp"
+  ],
+  "id": "f4933544",
+  "alt": "Turkish air force transall c-160d followmecar arp",
+  "by": "Adrian Pingstone",
+  "licence": "Public domain",
+  "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Turkish_air_force_transall_c-160d_followmecar_arp.jpg",
+  "source": "Wikimedia Commons"
+ },
+ {
+  "file": "photo-f98553589.webp",
+  "files": [
+   "photo-f98553589-500.webp",
+   "photo-f98553589-960.webp",
+   "photo-f98553589.webp"
+  ],
+  "id": "f98553589",
+  "alt": "Qatar Air Cargo plane 05-01-2021",
+  "by": "LN9267",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Qatar_Air_Cargo_plane_05-01-2021.jpg",
+  "source": "Wikimedia Commons"
+ },
+ {
+  "file": "photo-f16007442-960.webp",
+  "files": [
+   "photo-f16007442-500.webp",
+   "photo-f16007442-960.webp"
+  ],
+  "id": "f16007442",
+  "alt": "Electronics workbench",
+  "by": "James Bastow",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Electronics_workbench.jpg",
+  "source": "Wikimedia Commons"
+ },
+ {
+  "file": "photo-f83371901.webp",
+  "files": [
+   "photo-f83371901-500.webp",
+   "photo-f83371901-960.webp",
+   "photo-f83371901.webp"
+  ],
+  "id": "f83371901",
+  "alt": "Mt. Vernon, MO - workbench with equipment (15109792821)",
+  "by": "LWYang from USA",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mt._Vernon,_MO_-_workbench_with_equipment_(15109792821).jpg",
+  "source": "Wikimedia Commons"
+ },
+ {
+  "file": "photo-f147971222.webp",
+  "files": [
+   "photo-f147971222-500.webp",
+   "photo-f147971222-960.webp",
+   "photo-f147971222.webp"
+  ],
+  "id": "f147971222",
+  "alt": "Olkiluoto Nuclear Power Plant production",
+  "by": "Antti Leppänen",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Olkiluoto_Nuclear_Power_Plant_production.jpg",
+  "source": "Wikimedia Commons"
+ },
+ {
+  "file": "photo-f50381862.webp",
+  "files": [
+   "photo-f50381862-500.webp",
+   "photo-f50381862-960.webp",
+   "photo-f50381862.webp"
+  ],
+  "id": "f50381862",
+  "alt": "Smartphone cracked screen",
+  "by": "Sygmoral",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Smartphone_cracked_screen.jpg",
+  "source": "Wikimedia Commons"
+ },
+ {
+  "file": "photo-f85105135-500.webp",
+  "files": [
+   "photo-f85105135-500.webp"
+  ],
+  "id": "f85105135",
+  "alt": "Motorola cell phone disassembly 4",
+  "by": "GALAXY 2018 A7",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Motorola_cell_phone_disassembly_4.jpg",
+  "source": "Wikimedia Commons"
+ },
+ {
+  "file": "photo-f139907477-960.webp",
+  "files": [
+   "photo-f139907477-500.webp",
+   "photo-f139907477-960.webp"
+  ],
+  "id": "f139907477",
+  "alt": "Cardboard boxes by Henry Söderlund",
+  "by": "Henry Söderlund",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cardboard_boxes_by_Henry_S%C3%B6derlund.jpg",
+  "source": "Wikimedia Commons"
+ },
+ {
+  "file": "photo-f68525073.webp",
+  "files": [
+   "photo-f68525073-500.webp",
+   "photo-f68525073-960.webp",
+   "photo-f68525073.webp"
+  ],
+  "id": "f68525073",
+  "alt": "Automatisches Kleinteilelager Kühllager",
+  "by": "Gilgen Logistics AG",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Automatisches_Kleinteilelager_K%C3%BChllager.jpg",
+  "source": "Wikimedia Commons"
+ },
+ {
+  "file": "photo-f61463658-960.webp",
+  "files": [
+   "photo-f61463658-500.webp",
+   "photo-f61463658-960.webp"
+  ],
+  "id": "f61463658",
+  "alt": "Vollautomatisches Hochregallager für Europaletten",
+  "by": "Logistiksysteme",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vollautomatisches_Hochregallager_f%C3%BCr_Europaletten.jpg",
+  "source": "Wikimedia Commons"
+ },
+ {
+  "file": "photo-f52099254.webp",
+  "files": [
+   "photo-f52099254-500.webp",
+   "photo-f52099254-960.webp",
+   "photo-f52099254.webp"
+  ],
+  "id": "f52099254",
+  "alt": "Cargo terminal at Hamad Airport, May 2014",
+  "by": "Chris Hoare",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cargo_terminal_at_Hamad_Airport,_May_2014.jpg",
+  "source": "Wikimedia Commons"
+ },
+ {
+  "file": "photo-f8366591.webp",
+  "files": [
+   "photo-f8366591-500.webp",
+   "photo-f8366591-960.webp",
+   "photo-f8366591.webp"
+  ],
+  "id": "f8366591",
+  "alt": "Hongkong Chek Lap Kok Airport 4",
+  "by": "Brücke-Osteuropa",
+  "licence": "Public domain",
+  "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Hongkong_Chek_Lap_Kok_Airport_4.JPG",
+  "source": "Wikimedia Commons"
+ },
+ {
+  "file": "photo-f57639148-960.webp",
+  "files": [
+   "photo-f57639148-500.webp",
+   "photo-f57639148-960.webp"
+  ],
+  "id": "f57639148",
+  "alt": "Aerial view of shipping containers, and big container cranes at Tacoma's container port -a",
+  "by": "Brian Harris",
+  "licence": "Public domain",
+  "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_shipping_containers,_and_big_container_cranes_at_Tacoma%27s_container_port_-a.jpg",
+  "source": "Wikimedia Commons"
+ },
+ {
+  "file": "photo-f69709.webp",
+  "files": [
+   "photo-f69709-500.webp",
+   "photo-f69709-960.webp",
+   "photo-f69709.webp"
+  ],
+  "id": "f69709",
+  "alt": "Line3174 - Shipping Containers at the terminal at Port Elizabeth, New Jersey - NOAA",
+  "by": "Captain Albert E. Theberge, NOAA Corps (ret.)",
+  "licence": "Public domain",
+  "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Line3174_-_Shipping_Containers_at_the_terminal_at_Port_Elizabeth,_New_Jersey_-_NOAA.jpg",
+  "source": "Wikimedia Commons"
+ },
+ {
+  "file": "photo-f37375580.webp",
+  "files": [
+   "photo-f37375580-500.webp",
+   "photo-f37375580-960.webp",
+   "photo-f37375580.webp"
+  ],
+  "id": "f37375580",
+  "alt": "Aircraft cargo (ULD) loader in operaton",
+  "by": "Jamesshliu",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Aircraft_cargo_(ULD)_loader_in_operaton.jpg",
+  "source": "Wikimedia Commons"
+ }
+]
