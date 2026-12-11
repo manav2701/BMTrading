@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "serve": "node tools/serve.mjs 3000",
-    "figures": "node tools/build-cube.mjs && node tools/build-map.mjs"
+    "figures": "node tools/build-shelf.mjs && node tools/build-map.mjs"
   },
   "dependencies": {
     "next": "^15.5.4",

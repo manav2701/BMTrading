@@ -1,10 +1,11 @@
 /* type: service (site-kind other)
    deal: hero centred over one wide frame, nav nav-centre, close close-type,
          footer footer-visit, rhythm surface-pairs, buttons solid
-   moments: pinned-chapters on #case, word-highlight on #promise
+   moments: pinned-chapters on #process, word-highlight on #promise
    palette: warm neutrals round the client's own filmic frames (page.css :root)
-   figures: tools/build-cube.mjs (the BigMan case, the client's cube monogram drawn as the case it
-            stands for, carrying the BM badge), tools/build-map.mjs (Natural Earth 110m, public domain)
+   figures: tools/build-shelf.mjs (the order desk, four poses of one bookcase: the book, the
+            carton with the BM pressed into its lid, and the freighter), tools/build-map.mjs
+            (Natural Earth 110m, public domain)
    photographs: the client's own stock and freight frames, cut by tools/build-photos.mjs */
 import {
   I_PACKAGE, I_WRENCH, I_LAYERS, I_REPEAT,
@@ -81,11 +82,63 @@ const LINES = [
 ];
 
 const STEPS = [
-  { no: '01', icon: I_CLIPBOARD_LIST, name: 'Send your list', line: 'The models, the volume and the country they land in.', meta: ['Models', 'Volume', 'Destination'] },
-  { no: '02', icon: I_FILE_TEXT, name: 'Read the quote', line: 'Price, incoterm and the grade split, inside one working day.', meta: ['Unit price', 'Incoterm', 'Grade split'] },
-  { no: '03', icon: I_SEARCH_CHECK, name: 'We match and grade', line: 'Stock found, tested and IMEI-listed before it is packed.', meta: ['IMEI sheet', 'Photographs', 'Grade stamp'] },
-  { no: '04', icon: I_PLANE_TAKEOFF, name: 'It ships', line: 'Cleared in the free zone and flown out of DXB.', meta: ['Free-zone clearance', 'Airway bill'] },
+  {
+    no: '01', key: 'list', icon: I_CLIPBOARD_LIST, name: 'Send your list',
+    line: 'The models, the volume and the country they land in.',
+    meta: ['Models', 'Volume', 'Destination'],
+    scene: 'The order book comes off the shelf and opens: your list, ruled down the page.',
+  },
+  {
+    no: '02', key: 'quote', icon: I_FILE_TEXT, name: 'Read the quote',
+    line: 'Price, incoterm and the grade split, inside one working day.',
+    meta: ['Unit price', 'Incoterm', 'Grade split'],
+    scene: 'The next spread, with the figure written across it.',
+  },
+  {
+    no: '03', key: 'grade', icon: I_SEARCH_CHECK, name: 'We match and grade',
+    line: 'Stock found, tested and IMEI-listed before it is packed.',
+    meta: ['IMEI sheet', 'Photographs', 'Grade stamp'],
+    scene: 'The book goes back on its shelf and the carton is stamped.',
+  },
+  {
+    no: '04', key: 'ship', icon: I_PLANE_TAKEOFF, name: 'It ships',
+    line: 'Cleared in the free zone and flown out of DXB.',
+    meta: ['Free-zone clearance', 'Airway bill'],
+    scene: 'The desk is clear and the lot is away over it.',
+  },
 ];
+
+/* The scene behind the four steps: one desk in four poses, drawn by tools/build-shelf.mjs.
+   Each pose carries its own motion inside the file, so it moves while it is being read. */
+function StepStage({ step, idx }) {
+  return (
+    <figure className="mo-pc__visual bm-stage">
+      <span className="bm-stage__glow" aria-hidden="true" />
+      <img
+        className="bm-stage__case"
+        src={`/assets/iso/step-${step.key}.svg`}
+        alt={step.scene}
+        width="700"
+        height="400"
+        loading={idx === 0 ? undefined : 'lazy'}
+      />
+    </figure>
+  );
+}
+
+/* The scene is scrubbed by scroll, so a step's name moves the page to that step's share of
+   the scroll rather than setting any state of its own: one way in, one source of truth. */
+const JUMP = `(function(){
+  var sec = document.currentScript && document.currentScript.closest('section'); if (!sec) return;
+  sec.addEventListener('click', function (e) {
+    var b = e.target.closest('.bm-step__jump'); if (!b) return;
+    var n = sec.querySelectorAll('.mo-pc__step').length || 1;
+    var range = sec.offsetHeight - innerHeight;
+    if (range <= 0) { sec.scrollIntoView({ behavior: 'smooth' }); return; }
+    var top = sec.offsetTop + range * ((+b.dataset.step + 0.5) / n);
+    scrollTo({ top: Math.round(top), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+})();`;
 
 const BRANDS = ['apple', 'samsung', 'google', 'xiaomi', 'honor'];
 const BRAND_NAME = { apple: 'Apple', samsung: 'Samsung', google: 'Google', xiaomi: 'Xiaomi', honor: 'Honor' };
@@ -96,33 +149,6 @@ export const QA = [
   ['Do you give credit terms?', 'After a third clean transaction. Before that, bank transfer or escrow.'],
   ['Who clears the goods?', 'You do on EXW, FOB and CIF. We do on DDP.'],
 ];
-
-/* #case: the figure is the case itself, with this line's tray run out of it and the four
-   lines named down the side, the one being read lit. No photographs on it: the case is
-   the drawing of what the trays hold, and the photographs have their own cards above. */
-function CaseStage({ line, idx }) {
-  return (
-    <figure className="mo-pc__visual bm-stage">
-      <span className="bm-stage__glow" aria-hidden="true" />
-      <img
-        className="bm-stage__case"
-        src={`/assets/iso/case-${line.key}.svg`}
-        alt={`The BigMan flight case with the ${line.name.toLowerCase()} drawer run out of it`}
-        width="660"
-        height="560"
-        loading={idx === 0 ? undefined : 'lazy'}
-      />
-      <ol className="bm-keys" aria-hidden="true">
-        {LINES.map((o) => (
-          <li className="bm-key" key={o.key} data-on={o.key === line.key ? '' : undefined}>
-            <span className="bm-key__no">{o.no}</span>
-            <span className="bm-key__name">{o.name}</span>
-          </li>
-        ))}
-      </ol>
-    </figure>
-  );
-}
 
 export default function Page() {
   return (
@@ -153,7 +179,6 @@ export default function Page() {
                 </div>
               </div>
             </div>
-            <div className="nav__item"><a className="nav__link" href="#case">Our lines</a></div>
             <div className="nav__item"><a className="nav__link" href="#process">Process</a></div>
             <div className="nav__item"><a className="nav__link" href="#coverage">Coverage</a></div>
             <div className="nav__item"><a className="nav__link" href="#grades">Grades</a></div>
@@ -254,67 +279,33 @@ export default function Page() {
           </div>
         </section>
 
-        {/* #case: the client's own cube, drawn as the case it stands for. One tray per line:
-            the figure is the key to the four lines above, and it reads as you scroll. */}
-        <section className="section ground-inverse bm-casesec" id="case" style={{ '--h': 2 }} data-moment="pinned-chapters" aria-labelledby="case-h">
+        {/* #process: the four steps, read against one desk. The moment pins the scene and
+            lights each step as it comes up; the numbers down the side are also the way in,
+            so a reader can jump straight to a step instead of scrolling for it. */}
+        <section className="section bm-casesec bm-stepsec" id="process" style={{ '--h': 2 }} data-moment="pinned-chapters" aria-labelledby="process-h">
           <div className="wrap mo-pc__grid">
             <div className="mo-pc__text">
-              <p className="t-label">Our mark</p>
-              <h2 id="case-h">One drawer per line</h2>
-              <p className="bm-casesec__lead">Our mark is a flight case on a pallet. Each drawer holds one of the four lines; open one and you see what is in it.</p>
+              <p className="t-label">How an order runs</p>
+              <h2 id="process-h">The order process</h2>
+              <p className="bm-casesec__lead">Send a model list and a volume. The quote carries the price, the incoterm and the grade split.</p>
               <ol className="mo-pc__steps">
-                {LINES.map((l, i) => (
-                  <li className="mo-pc__step" key={l.key}>
-                    <p className="bm-step__no" aria-hidden="true">Line {l.no} / 04</p>
-                    <h3>{l.head}</h3>
-                    <p>{l.body}</p>
-                    <p className="bm-step__tray">{l.tray}</p>
-                    <CaseStage line={l} idx={i} />
+                {STEPS.map((st, i) => (
+                  <li className="mo-pc__step" key={st.key}>
+                    <p className="bm-step__no" aria-hidden="true">Step {st.no} / 04</p>
+                    <h3><span className="bm-chip" aria-hidden="true">{st.icon}</span><button className="bm-step__jump" type="button" data-step={i}>{st.name}</button></h3>
+                    <p>{st.line}</p>
+                    <ul className="bm-rail__meta bm-step__tray">{st.meta.map((m) => <li key={m}>{m}</li>)}</ul>
+                    <StepStage step={st} idx={i} />
                   </li>
                 ))}
               </ol>
               <div className="btn-row">
                 <a className="btn btn--primary" href="#quote">Get a quote{ARROW}</a>
-                <a className="btn" href="#process">How an order runs</a>
               </div>
             </div>
             <div className="mo-pc__visuals frame"></div>
           </div>
-        </section>
-
-        {/* #process */}
-        <section className="section" id="process" aria-labelledby="process-h">
-          <div className="wrap">
-            <div className="section-head">
-              <h2 id="process-h">The order process</h2>
-              <p>Send a model list and a volume. The quote carries the price, the incoterm and the grade split.</p>
-            </div>
-            <figure className="bm-plate">
-              <img
-                src="/assets/img/bm-freight-1600.webp"
-                srcSet="/assets/img/bm-freight-640.webp 640w, /assets/img/bm-freight-1024.webp 1024w, /assets/img/bm-freight-1600.webp 1600w"
-                sizes="(max-width: 1023px) 100vw, 88vw"
-                alt="A loader pushing cartons into the forward hold of a freighter at first light"
-                width="1792" height="1008" loading="lazy"
-              />
-              <figcaption className="bm-plate__cap">
-                <span className="bm-plate__eyebrow">Out of DXB</span>
-                <span className="bm-plate__line">Cleared in the free zone and flown the same week.</span>
-              </figcaption>
-            </figure>
-            <ol className="bm-rail grid">
-              {STEPS.map((s) => (
-                <li className="bm-rail__step span-3" key={s.no}>
-                  <span className="bm-line__tile" aria-hidden="true">{s.icon}</span>
-                  <span className="bm-line__no" aria-hidden="true">{s.no}</span>
-                  <h3 className="t-card">{s.name}</h3>
-                  <p>{s.line}</p>
-                  <ul className="bm-rail__meta">{s.meta.map((m) => <li key={m}>{m}</li>)}</ul>
-                </li>
-              ))}
-            </ol>
-            <div className="btn-row"><a className="btn btn--primary" href="#quote">Get a quote{ARROW}</a></div>
-          </div>
+          <script dangerouslySetInnerHTML={{ __html: JUMP }} />
         </section>
 
         {/* #promise: word-highlight, on the inverse ground */}
@@ -392,7 +383,7 @@ export default function Page() {
             </div>
             <div className="grid grid--top">
             <div className="span-5">
-              <div className="bm-panel">
+              <div className="bm-panel ground-inverse">
               <form
                 className="form bm-form"
                 action="https://formsubmit.co/contact@bigman.biz"
@@ -455,11 +446,10 @@ export default function Page() {
         </section>
       </main>
 
-      <footer className="footer closing footer--visit" id="contact" aria-labelledby="close-h">
+      <footer className="footer closing footer--visit ground-inverse" id="contact" aria-label="Reach BigMan Trading">
         <div className="wrap">
           <div className="closing__cta close--type">
             <div className="section-head">
-              <h2 id="close-h">Your stock list</h2>
               <p className="t-lead">A quote carries the price, the grade split and the incoterm, inside one working day.</p>
             </div>
             <div className="btn-row">

@@ -16,6 +16,10 @@
   --ground-bg: #e5e2db;
   --bm-left: #6b6358; --bm-right: #a79c8d; --bm-top: #f1efeb;
   --bm-pocket: #15181b; --bm-boss: #b45f23;
+
+  /* a larger reading size across the page: the old 16/18 set looked small beside the
+     kind of type bigmantrade.com uses, and this page carries short lines anyway */
+  --t-small: 15px; --t-body: 17px; --t-lead: 20px; --t-card: 20px;
 }
 
 /* ---- the loader: the recipe of fcpathway.com, the client's other brand ---- */
@@ -192,66 +196,65 @@ html.loader-off .site-loader { display: none; }
 .bm-hero__inner .hero__lead { max-width: 54ch; }
 .bm-hero__cta { justify-content: center; }
 /* ============================ the hero's three cards =================================
-   What buyers say, what a lot looks like, and the numbers. They are dealt rather than
-   lined up: the middle one stands tallest and the two beside it lean in behind it. */
+   Three equal cards on one line: what buyers say, what a lot looks like, the numbers.
+   Same width, same height, same centred axis, so the row reads as one block rather than
+   three objects of different weights. */
 .bm-deck {
-  width: 100%; max-width: 1000px; margin-inline: auto; margin-top: clamp(var(--s-5), 4svh, var(--s-7));
-  display: flex; align-items: flex-end; justify-content: center; gap: var(--s-5);
+  width: 100%; max-width: 980px; margin: clamp(var(--s-5), 4svh, var(--s-7)) auto 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); align-items: stretch; gap: var(--s-5);
+  /* the hero is a grid, so the row would otherwise stretch to whatever is left of the
+     screen: a definite height off the window keeps the three the same and the hero one screen */
+  align-self: start; grid-auto-rows: clamp(188px, 27svh, 268px);
 }
 .bm-deck__card {
-  background: var(--p-bg); border-radius: 18px; box-shadow: 0 1px 2px rgb(21 24 27 / .06), 0 18px 44px -20px rgb(21 24 27 / .32);
-  animation: bm-deal 1100ms cubic-bezier(.16, 1, .3, 1) both;
+  margin: 0; padding: var(--s-5); border-radius: 18px; background: var(--p-bg);
+  box-shadow: 0 1px 2px rgb(21 24 27 / .06), 0 18px 44px -20px rgb(21 24 27 / .3);
+  display: grid; justify-items: center; align-content: center; gap: var(--s-3);
+  text-align: center; list-style: none;
+  animation: bm-deal 1000ms cubic-bezier(.16, 1, .3, 1) both;
 }
-@keyframes bm-deal { from { opacity: 0; translate: 0 26px; } to { opacity: 1; translate: 0 0; } }
+@keyframes bm-deal { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
+.bm-deck__card--say   { animation-delay: 60ms; }
+.bm-deck__card--shot  { animation-delay: 140ms; }
+.bm-deck__card--facts { animation-delay: 220ms; }
 
 /* what buyers say */
-.bm-deck__card--say {
-  flex: 0 1 265px; align-self: flex-end; margin-bottom: clamp(var(--s-3), 2.4svh, var(--s-6)); padding: var(--s-5);
-  display: grid; gap: var(--s-2); justify-items: start; text-align: start;
-  rotate: -2.5deg; animation-delay: 120ms;
-}
 .bm-deck__g { width: 26px; height: 26px; }
-.bm-deck__stars { margin: 0; font-size: 17px; letter-spacing: 2px; color: #e0a21f; line-height: 1; }
-.bm-deck__quote { margin: 0; font-size: 18px; line-height: 1.32; font-weight: 500; letter-spacing: -.01em; }
+.bm-deck__stars { margin: 0; font-size: 18px; letter-spacing: 3px; color: #e0a21f; line-height: 1; }
+.bm-deck__quote { margin: 0; font-size: 19px; line-height: 1.34; font-weight: 500; letter-spacing: -.01em; }
 .bm-deck__meta { margin: 0; font-size: var(--t-small); color: var(--muted); }
 
-/* a lot, as it leaves the desk */
-.bm-deck__card--shot {
-  flex: 0 0 auto; margin: 0; padding: 0; aspect-ratio: 3 / 4;
-  height: clamp(200px, min(30svh, 23vw), 310px); width: auto;
-  position: relative; overflow: hidden; animation-delay: 40ms;
-}
-.bm-deck__card--shot > img {
-  display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 18px;
-}
+/* a lot, as it leaves the desk: the photograph fills its card like the other two fill theirs */
+.bm-deck__card--shot { padding: 0; position: relative; overflow: hidden; gap: 0; }
+.bm-deck__card--shot > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .bm-deck__shotcap {
   position: absolute; inset: auto 10px 10px; padding: 9px 12px; border-radius: 11px;
   background: rgb(20 23 26 / .62); backdrop-filter: blur(8px);
-  color: #f1efeb; font-size: var(--t-small); line-height: 1.3; text-align: start;
+  color: #f1efeb; font-size: var(--t-small); line-height: 1.3;
 }
 
 /* the numbers */
-.bm-deck__card--facts {
-  flex: 0 1 235px; align-self: flex-end; margin: 0 0 clamp(var(--s-3), 2.4svh, var(--s-6)); padding: var(--s-5);
-  list-style: none; display: grid; gap: var(--s-4); text-align: start;
-  rotate: 2.5deg; animation-delay: 200ms;
-}
+.bm-deck__card--facts { gap: var(--s-4); }
 .bm-deck__card--facts li { display: grid; gap: 1px; }
-.bm-deck__card--facts b { font-family: var(--font-display); font-size: 24px; letter-spacing: -.02em; line-height: 1.05; }
+.bm-deck__card--facts b { font-family: var(--font-display); font-size: 25px; letter-spacing: -.02em; line-height: 1.05; }
 .bm-deck__card--facts span { font-size: var(--t-small); color: var(--muted); }
 
 @media (prefers-reduced-motion: reduce) { .bm-deck__card { animation: none; } }
 
-/* On a phone the three stop leaning and stack: the photograph leads, the other two sit
-   side by side under it, so nothing has to shrink past reading size. */
+/* the kicker's own box is centred, but it is a flex row, so the dot and the words packed
+   to its left edge and text-align had nothing to do */
+.bm-hero .hero__kicker { justify-content: center; }
+
+/* On a phone three across is too narrow to read, so the photograph leads at full width
+   and the other two share the line under it. */
 @media (max-width: 767px) {
-  .bm-deck { flex-wrap: wrap; gap: var(--s-4); margin-top: var(--s-6); }
-  .bm-deck__card { rotate: none; margin-bottom: 0; }
-  .bm-deck__card--shot { order: -1; width: min(62vw, 240px); }
-  .bm-deck__card--say, .bm-deck__card--facts { flex: 1 1 calc(50% - var(--s-4)); padding: var(--s-4); }
-  .bm-deck__quote { font-size: 15px; }
+  .bm-deck { grid-template-columns: 1fr 1fr; gap: var(--s-4); margin-top: var(--s-6); }
+  .bm-deck__card { padding: var(--s-4); }
+  .bm-deck { grid-auto-rows: auto; }
+  .bm-deck__card--shot { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+  .bm-deck__quote { font-size: 16px; }
   .bm-deck__card--facts { gap: var(--s-3); }
-  .bm-deck__card--facts b { font-size: 18px; }
+  .bm-deck__card--facts b { font-size: 19px; }
 }
 
 .bm-scroll {
@@ -394,31 +397,6 @@ html.loader-off .site-loader { display: none; }
 .bm-menu-card__sub { font-size: var(--t-small); color: var(--muted); }
 @media (max-width: 1023px) { .bm-menu-card__thumb { display: none; } }
 
-/* ========================= the process photograph, as a plate =========================
-   It used to be a 1600x500 letterbox, which reads as a strip of nothing at a glance. It
-   is a proper frame now, with the one line that matters set into its corner. */
-.bm-plate {
-  flex: none; position: relative; width: 100%; max-width: none; margin: var(--s-6) 0 var(--s-7);
-  height: clamp(220px, 34svh, 360px); border-radius: 20px; overflow: hidden; isolation: isolate;
-}
-.bm-plate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.bm-plate::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(to top, rgb(16 18 21 / .78) 0%, rgb(16 18 21 / .28) 42%, rgb(16 18 21 / 0) 72%);
-}
-.bm-plate__cap {
-  position: absolute; inset: auto var(--s-6) var(--s-6) var(--s-6); z-index: 1;
-  display: grid; gap: 4px; color: #f1efeb; text-align: start;
-}
-.bm-plate__eyebrow {
-  font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--p-inv-accent);
-}
-.bm-plate__line { font-family: var(--font-display); font-size: clamp(19px, 2.2vw, 27px); letter-spacing: -.02em; }
-@media (max-width: 767px) {
-  .bm-plate { height: clamp(190px, 28svh, 260px); margin: var(--s-5) 0 var(--s-6); }
-  .bm-plate__cap { inset: auto var(--s-4) var(--s-4) var(--s-4); }
-}
-
 /* ===================== the quote form sits on its own card ===========================
    A form on the page's own ground reads as loose fields. Lifting it onto a surface makes
    the thing you fill in look like a thing, and sets it apart from the questions beside it. */
@@ -542,3 +520,88 @@ footer.closing { height: auto; min-height: calc(var(--h, 1) * 100svh); }
 .bm-rail__step { align-content: start; }
 .bm-rail__meta { margin-top: auto; padding-top: var(--s-3); }
 #process > .wrap > .btn-row { margin-top: var(--s-7); }
+
+/* ================== the step scene, on the page's own ground ========================
+   The scene the four steps are read against is the same pinned stage the lines used to
+   have, but it stands on the page's own pale ground now, not in a dark well, so the
+   section does not fight the dark statement that follows it. */
+.bm-stepsec .bm-stage { background: var(--p-surface); }
+.bm-stepsec .bm-stage__glow { background: radial-gradient(circle, color-mix(in oklab, #d98a3e 18%, transparent) 0%, transparent 64%); }
+.bm-stepsec .bm-stage__case { filter: drop-shadow(0 18px 40px rgb(21 24 27 / .18)); }
+.bm-stepsec .bm-step__no { color: var(--p-accent); }
+.bm-stepsec .bm-key { color: var(--muted); }
+.bm-stepsec .bm-key[data-on] { color: var(--p-ink); border-left-color: var(--p-accent); }
+.bm-stepsec .bm-key[data-on] .bm-key__no { color: var(--p-accent); }
+
+/* a step's name is the way into its part of the scene */
+.bm-step__jump {
+  appearance: none; background: none; border: 0; padding: 0; margin: 0; cursor: pointer;
+  font: inherit; color: inherit; letter-spacing: inherit; text-align: start;
+  border-bottom: 1px solid transparent; transition: color 200ms ease, border-color 200ms ease;
+}
+.bm-step__jump:hover { color: var(--p-accent); border-bottom-color: currentColor; }
+.bm-stepsec .mo-pc__step h3 { display: flex; align-items: center; gap: var(--s-3); }
+
+/* what each step asks for, as chips rather than a sentence */
+.bm-stepsec .bm-step__tray {
+  display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0;
+  margin: var(--s-4) 0 0; color: var(--muted);
+}
+.bm-stepsec .bm-step__tray li {
+  padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px;
+  font-size: var(--t-small); line-height: 1.3; white-space: nowrap;
+}
+
+/* The desk is a wide, low thing, so it is drawn in a wide, low frame and given the whole
+   stage. The key down the side goes: the four steps are listed in the column right beside
+   it now, which the four trade lines never were, so naming them twice was clutter. */
+.bm-stepsec .bm-keys { display: none; }
+.bm-stepsec .bm-stage { place-items: center; padding: var(--s-5); }
+.bm-stepsec .bm-stage__case { width: 100%; max-width: none; justify-self: center; margin-right: 0; }
+
+/* ============ the outer two hero cards sit back a degree ===========================
+   All three are the same size and sit on the same line; the two on the outside are
+   turned a touch, so the row reads as three things laid down rather than a strip cut
+   into thirds. The photograph in the middle stays square to the page. */
+.bm-deck__card--say   { rotate: -2.4deg; }
+.bm-deck__card--facts { rotate: 2.4deg; }
+.bm-deck { padding: 10px 6px; }                 /* room for the corners the turn lifts */
+@media (max-width: 767px) {
+  .bm-deck__card--say   { rotate: -1.6deg; }
+  .bm-deck__card--facts { rotate: 1.6deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bm-deck__card--say, .bm-deck__card--facts { rotate: none; }
+}
+
+/* ===================== the quote form, on its own dark card =========================
+   ground-inverse flips every colour token, so the fields, labels and rules inside the
+   card follow without a rule each. The card keeps its own padding and lift. */
+/* .bm-panel sets its own background later in this file than .ground-inverse does in
+   system.css, so the ground needs the extra class to win it back */
+.bm-panel.ground-inverse {
+  background: var(--p-inv-bg);
+  border-color: color-mix(in oklab, var(--p-inv-ink) 16%, transparent);
+  box-shadow: 0 1px 2px rgb(10 12 14 / .3), 0 26px 60px -28px rgb(10 12 14 / .6);
+}
+.bm-panel.ground-inverse label, .bm-panel.ground-inverse legend { color: var(--p-inv-muted); }
+.bm-panel.ground-inverse .btn--primary { background: var(--p-inv-action); color: var(--p-inv-action-ink); }
+.bm-panel.ground-inverse input, .bm-panel.ground-inverse select, .bm-panel.ground-inverse textarea {
+  background: color-mix(in oklab, var(--p-inv-ink) 7%, transparent);
+  border-color: color-mix(in oklab, var(--p-inv-ink) 20%, transparent);
+  color: var(--p-inv-ink);
+}
+.bm-panel.ground-inverse ::placeholder { color: var(--p-inv-muted); }
+.bm-panel.ground-inverse select option { background: var(--p-inv-bg); color: var(--p-inv-ink); }
+
+/* ========================== the footer, dark ========================================
+   The page ends on the same ink the statement section uses, so the contact details and
+   the last call to action read as one closing block rather than more pale page. */
+.closing.ground-inverse { border-top: 0; }
+.closing.ground-inverse .link, .closing.ground-inverse a { color: var(--p-inv-ink); }
+.closing.ground-inverse .socials a {
+  border-color: color-mix(in oklab, var(--p-inv-ink) 20%, transparent);
+  color: var(--p-inv-ink);
+}
+.closing.ground-inverse .socials a:hover { background: color-mix(in oklab, var(--p-inv-ink) 10%, transparent); }
+.closing.ground-inverse .btn--primary { background: var(--p-inv-action); color: var(--p-inv-action-ink); }
