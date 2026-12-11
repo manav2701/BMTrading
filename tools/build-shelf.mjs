@@ -310,21 +310,20 @@ function plane(cx, cy, z, sc = 1) {
   const out = [];
   const FUS = 62 * sc, FW = 13 * sc;                 // the hull, nose at -y
   const NOSE = cy - FUS / 2, TAIL = cy + FUS / 2;
-  const body = { x: cx - FW / 2, y: NOSE, w: FW, d: FUS, r: 6 * sc };
+  const body = { x: cx - FW / 2, y: NOSE, w: FW, d: FUS, r: 2.6 * sc };
   // no halo: it is a contact shadow, and nothing the freighter flies over is in the frame
 
-  // one wing a side, meeting the hull, with an engine slung under it
+  // one wing a side, meeting the hull. No engine pods: at this scale a cylinder on a wing
+  // reads as a post stuck through it, and the aircraft is cleaner as plain surfaces.
   for (const sgn of [1, -1]) {
     const inner = sgn > 0 ? cx + FW / 2 - 1.5 * sc : cx - FW / 2 - 29.5 * sc;
     out.push(S(slab({ x: inner, y: cy - 10 * sc, w: 31 * sc, d: 17 * sc, r: 1.6 * sc },
       z + 3.4 * sc, 2 * sc, 2, 0.5 * sc), { tone: "mid", crease: "faint" }));
-    out.push(S(cyl(sgn > 0 ? inner + 17 * sc : inner + 14 * sc, cy - 1.5 * sc, 3 * sc,
-      z - 0.6 * sc, 10 * sc, 12, 0.6 * sc), { tone: "lo" }));
   }
 
   // the hull, then the nose cone off its front
   out.push(S(slab(body, z, FW - 2 * sc, 5, 1.9 * sc), { tone: "hi", crease: "faint" }));
-  out.push(S(slab({ x: cx - FW / 2 + 2.4 * sc, y: NOSE - 5 * sc, w: FW - 4.8 * sc, d: 10 * sc, r: 3.6 * sc },
+  out.push(S(slab({ x: cx - FW / 2 + 2.4 * sc, y: NOSE - 5 * sc, w: FW - 4.8 * sc, d: 10 * sc, r: 2.4 * sc },
     z + 1.5 * sc, FW - 6 * sc, 5, 1.7 * sc), { tone: "hi", crease: "none" }));
 
   // the tailplane a side, and the fin above it in the brand's amber
