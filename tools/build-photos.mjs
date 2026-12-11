@@ -1,4 +1,4 @@
-/* The client's own campaign frames (bigmantrade.com/assets/campaign), cut to the widths the
+/* The client's own stock and freight frames, cut to the widths the
    page asks for. Run: node tools/build-photos.mjs <folder of the source .webp files> */
 import sharp from 'sharp';
 import { readdirSync, mkdirSync } from 'node:fs';

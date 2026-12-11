@@ -5,7 +5,7 @@
    palette: warm neutrals round the client's own filmic frames (page.css :root)
    figures: tools/build-cube.mjs (the BigMan case, the client's cube monogram drawn as the case it
             stands for, carrying the BM badge), tools/build-map.mjs (Natural Earth 110m, public domain)
-   photographs: the client's own campaign frames, cut by tools/build-photos.mjs */
+   photographs: the client's own stock and freight frames, cut by tools/build-photos.mjs */
 import {
   I_PACKAGE, I_WRENCH, I_LAYERS, I_REPEAT,
   I_CLIPBOARD_LIST, I_FILE_TEXT, I_SEARCH_CHECK, I_PLANE_TAKEOFF,
@@ -28,15 +28,8 @@ const ARROW = (
 );
 
 const MARK = (
-  <svg className="bm-mark" viewBox="0 0 120 152" aria-hidden="true">
-    <polygon points="0,40 60,74 60,122 0,88" fill="#6b6358" />
-    <polygon points="120,40 60,74 60,122 120,88" fill="#a79c8d" />
-    <polygon points="60,6 120,40 60,74 0,40" fill="currentColor" />
-    <polygon points="60,23 90,40 60,57 30,40" fill="#15181b" />
-    <polygon points="60,32 77,42 60,52 43,42" fill="#b45f23" />
-  </svg>
+  <span className="bm-mark" aria-hidden="true" />
 );
-
 const photo = (name, w, h, alt) => ({
   src: `/assets/img/${name}-1024.webp`,
   set: `/assets/img/${name}-640.webp 640w, /assets/img/${name}-1024.webp 1024w, /assets/img/${name}-1600.webp 1600w`,
@@ -52,8 +45,8 @@ const LINES = [
     body: 'Factory-sealed, in the original box, any region variant. The seal is broken by your customer, not by us.',
     card: 'Factory-sealed stock in the original box, any region variant, from 25 units.',
     spec: 'Sealed · original box · from 25 units',
-    tray: 'The top tray: sealed cartons under seal strips.',
-    img: photo('bmt-warehouse', 1024, 576, 'A dealer at the stock desk checking a sealed phone box against the shelves behind him'),
+    tray: 'Top drawer: sealed cartons, still under their seal strips.',
+    img: photo('bm-sealed', 1792, 1008, 'A dealer at the stock bench with sealed phone cartons set out in front of the racking'),
   },
   {
     no: '02', key: 'refurbished', name: 'Refurbished', icon: I_WRENCH,
@@ -62,8 +55,8 @@ const LINES = [
     body: 'Every unit is opened, tested and stamped. Grade A carries a 12-month warranty, battery 85% or more and OEM parts.',
     card: 'Opened, tested and stamped on our own bench. Grade A carries a 12-month warranty.',
     spec: 'Grade A · battery 85%+ · 12-month warranty',
-    tray: 'The bench tray: opened boards beside the rail of driver bits.',
-    img: photo('bmt-stock', 1024, 576, 'Two handsets checked over on a bench by the window, one held up to the light'),
+    tray: 'Bench drawer: opened boards beside the rail of driver bits.',
+    img: photo('bm-bench', 1728, 1152, 'A handset turned over in both hands on the bench by the window, being checked'),
   },
   {
     no: '03', key: 'used', name: 'Used lots', icon: I_LAYERS,
@@ -72,8 +65,8 @@ const LINES = [
     body: 'Tested and IMEI-listed before packing. The grade split is written into the quote. From 100 units.',
     card: 'Mixed-grade lots, tested and IMEI-listed before packing. From 100 units.',
     spec: 'Mixed grades · IMEI sheet · from 100 units',
-    tray: 'The deep tray: leaning stacks, each one stamped on the tray floor.',
-    img: photo('bmt-contact', 1024, 576, 'Two traders at a table going through a stock list together on a phone'),
+    tray: 'Deep drawer: leaning stacks, each one stamped where it sits.',
+    img: photo('bm-desk', 1792, 1008, 'Two traders across a table, each going through a handset from the same lot'),
   },
   {
     no: '04', key: 'back-to-back', name: 'Back-to-back', icon: I_REPEAT,
@@ -82,8 +75,8 @@ const LINES = [
     body: 'You give the model and the volume. We match a seller, hold the paperwork and the lot ships direct.',
     card: 'You name the model and the volume. We match a seller and the lot ships direct.',
     spec: 'No stock held · seller matched · ships direct',
-    tray: 'No stock in the tray: two ports, the route between them and the margin we take on it.',
-    img: photo('bmt-cargo', 1024, 576, 'A netted pallet going up to the rear cargo door of a freighter at dusk'),
+    tray: 'Nothing stored: two ports, the route between them and the margin we take on it.',
+    img: photo('bm-freight', 1792, 1008, 'A loader pushing cartons into the forward hold of a freighter at first light'),
   },
 ];
 
@@ -114,7 +107,7 @@ function CaseStage({ line, idx }) {
       <img
         className="bm-stage__case"
         src={`/assets/iso/case-${line.key}.svg`}
-        alt={`The BigMan case with the ${line.name.toLowerCase()} tray run out of it`}
+        alt={`The BigMan flight case with the ${line.name.toLowerCase()} drawer run out of it`}
         width="660"
         height="560"
         loading={idx === 0 ? undefined : 'lazy'}
@@ -160,7 +153,7 @@ export default function Page() {
                 </div>
               </div>
             </div>
-            <div className="nav__item"><a className="nav__link" href="#case">The case</a></div>
+            <div className="nav__item"><a className="nav__link" href="#case">Our lines</a></div>
             <div className="nav__item"><a className="nav__link" href="#process">Process</a></div>
             <div className="nav__item"><a className="nav__link" href="#coverage">Coverage</a></div>
             <div className="nav__item"><a className="nav__link" href="#grades">Grades</a></div>
@@ -189,22 +182,38 @@ export default function Page() {
               <a className="btn btn--primary" href="#quote">Get a quote{ARROW}</a>
               <a className="btn btn--wa" href={WA_HREF}>{WA_ICON}WhatsApp the desk</a>
             </div>
-              <ul className="bm-facts">
-                <li><b>25 to 50,000</b><span>units a lot</span></li>
-                <li><b>48</b><span>countries shipped</span></li>
-                <li><b>1 day</b><span>to a written quote</span></li>
-              </ul>
           </div>
-          <figure className="bm-lede">
-            <img
-              src="/assets/img/bmt-shipment-1600.webp"
-              srcSet="/assets/img/bmt-shipment-640.webp 640w, /assets/img/bmt-shipment-1024.webp 1024w, /assets/img/bmt-shipment-1600.webp 1600w"
-              sizes="(max-width: 767px) 180vw, 100vw"
-              alt="A freighter on the apron at dusk, a netted pallet rising to the main deck cargo door"
-              width="1600" height="689" fetchPriority="high"
-            />
-          </figure>
-          <a className="bm-scroll" href="#trade" aria-label="Go to the phone lots we trade">
+
+          {/* three cards under the line: what buyers say, what a lot looks like, the numbers */}
+          <div className="bm-deck">
+            <figure className="bm-deck__card bm-deck__card--say">
+              <img className="bm-deck__g" src="/assets/brands/google.svg" alt="Google" width="26" height="26" />
+              <p className="bm-deck__stars" aria-label="Rated 5 out of 5">
+                <span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              </p>
+              <blockquote className="bm-deck__quote">Graded exactly as written, and it shipped the week they said.</blockquote>
+              <figcaption className="bm-deck__meta">5.0 on Google &middot; wholesale buyers</figcaption>
+            </figure>
+
+            <figure className="bm-deck__card bm-deck__card--shot">
+              <img
+                src="/assets/img/bm-lot-840.webp"
+                srcSet="/assets/img/bm-lot-560.webp 560w, /assets/img/bm-lot-840.webp 840w, /assets/img/bm-lot-1120.webp 1120w"
+                sizes="(max-width: 767px) 58vw, 300px"
+                alt="Sealed phone cartons stacked on a desk beside a handset out of its box"
+                width="1152" height="1728" fetchPriority="high"
+              />
+              <figcaption className="bm-deck__shotcap">A lot, as it leaves the desk.</figcaption>
+            </figure>
+
+            <ul className="bm-deck__card bm-deck__card--facts">
+              <li><b>25 to 50,000</b><span>units a lot</span></li>
+              <li><b>48</b><span>countries shipped</span></li>
+              <li><b>1 day</b><span>to a written quote</span></li>
+            </ul>
+          </div>
+
+          <a className="bm-scroll" href="#trade" aria-label="Go to the phones we supply">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10m0 0 4-4m-4 4-4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </a>
         </section>
@@ -213,8 +222,8 @@ export default function Page() {
         <section className="section" id="trade" style={{ '--h': 2 }} aria-labelledby="trade-h">
           <div className="wrap">
             <div className="section-head">
-              <h2 id="trade-h">Phone lots we trade</h2>
-              <p>Each line is quoted the same way: a price, an incoterm and the grade split, written down.</p>
+              <h2 id="trade-h">The phones we supply</h2>
+              <p>Four lines of stock. Each one is quoted the same way: a price, an incoterm and the grade split, written down.</p>
             </div>
             <ul className="bm-lines">
               {LINES.map((l) => (
@@ -250,13 +259,13 @@ export default function Page() {
         <section className="section ground-inverse bm-casesec" id="case" style={{ '--h': 2 }} data-moment="pinned-chapters" aria-labelledby="case-h">
           <div className="wrap mo-pc__grid">
             <div className="mo-pc__text">
-              <p className="t-label">The BigMan case</p>
-              <h2 id="case-h">The BigMan case</h2>
-              <p className="bm-casesec__lead">Our mark is a case on a pallet. Each tray is a line we trade; open one and you see what is in it.</p>
+              <p className="t-label">Our mark</p>
+              <h2 id="case-h">One drawer per line</h2>
+              <p className="bm-casesec__lead">Our mark is a flight case on a pallet. Each drawer holds one of the four lines; open one and you see what is in it.</p>
               <ol className="mo-pc__steps">
                 {LINES.map((l, i) => (
                   <li className="mo-pc__step" key={l.key}>
-                    <p className="bm-step__no" aria-hidden="true">Tray {l.no} / 04</p>
+                    <p className="bm-step__no" aria-hidden="true">Line {l.no} / 04</p>
                     <h3>{l.head}</h3>
                     <p>{l.body}</p>
                     <p className="bm-step__tray">{l.tray}</p>
@@ -280,14 +289,18 @@ export default function Page() {
               <h2 id="process-h">The order process</h2>
               <p>Send a model list and a volume. The quote carries the price, the incoterm and the grade split.</p>
             </div>
-            <figure className="bm-band">
+            <figure className="bm-plate">
               <img
-                src="/assets/img/bmt-cargo-1600.webp"
-                srcSet="/assets/img/bmt-cargo-640.webp 640w, /assets/img/bmt-cargo-1024.webp 1024w, /assets/img/bmt-cargo-1600.webp 1600w"
+                src="/assets/img/bm-freight-1600.webp"
+                srcSet="/assets/img/bm-freight-640.webp 640w, /assets/img/bm-freight-1024.webp 1024w, /assets/img/bm-freight-1600.webp 1600w"
                 sizes="(max-width: 1023px) 100vw, 88vw"
-                alt="A netted pallet going up to the rear cargo door of a freighter at dusk"
-                width="1600" height="500" loading="lazy"
+                alt="A loader pushing cartons into the forward hold of a freighter at first light"
+                width="1792" height="1008" loading="lazy"
               />
+              <figcaption className="bm-plate__cap">
+                <span className="bm-plate__eyebrow">Out of DXB</span>
+                <span className="bm-plate__line">Cleared in the free zone and flown the same week.</span>
+              </figcaption>
             </figure>
             <ol className="bm-rail grid">
               {STEPS.map((s) => (
@@ -359,11 +372,11 @@ export default function Page() {
             </div>
             <figure className="bm-tall span-6 start-7">
               <img
-                src="/assets/img/bmt-warehouse-1024.webp"
-                srcSet="/assets/img/bmt-warehouse-640.webp 640w, /assets/img/bmt-warehouse-1024.webp 1024w, /assets/img/bmt-warehouse-1600.webp 1600w"
+                src="/assets/img/bm-bench-1024.webp"
+                srcSet="/assets/img/bm-bench-640.webp 640w, /assets/img/bm-bench-1024.webp 1024w, /assets/img/bm-bench-1600.webp 1600w"
                 sizes="(max-width: 1023px) 100vw, 46vw"
-                alt="A dealer checking a boxed handset against the stock shelves behind him"
-                width="1024" height="576" loading="lazy"
+                alt="A handset turned over in both hands on the bench, checked before it is graded"
+                width="1728" height="1152" loading="lazy"
               />
             </figure>
             </div>
@@ -379,6 +392,7 @@ export default function Page() {
             </div>
             <div className="grid grid--top">
             <div className="span-5">
+              <div className="bm-panel">
               <form
                 className="form bm-form"
                 action="https://formsubmit.co/contact@bigman.biz"
@@ -427,6 +441,7 @@ export default function Page() {
                 <p className="form__status" role="status" data-form-status></p>
                 <p className="t-small muted">The desk reads every request itself. Or write to <a className="link" href="mailto:contact@bigman.biz">contact@bigman.biz</a>.</p>
               </form>
+              </div>
             </div>
             <div className="span-6 start-7 quote__side">
               <dl className="qa-set">
@@ -480,7 +495,7 @@ export default function Page() {
               <span>&copy; 2026 BigMan Trading FZ-LLC</span>
               <details className="credits">
                 <summary>Icons by Lucide; land data from Natural Earth</summary>
-                <p>Icons from Lucide (ISC). The coverage map is drawn from Natural Earth 110m land (public domain). The photographs are the client&rsquo;s own campaign frames. Manufacturer marks are the property of their owners and name the stock we trade.</p>
+                <p>Icons from Lucide (ISC). The coverage map is drawn from Natural Earth 110m land (public domain). The photographs are the clientThe photographs are the client&rsquo;s own campaign frames.rsquo;s own. Manufacturer marks are the property of their owners and name the stock we trade.</p>
               </details>
             </div>
           </div>

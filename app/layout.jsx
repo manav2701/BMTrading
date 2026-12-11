@@ -169,30 +169,7 @@ export default function RootLayout({ children }) {
       <body suppressHydrationWarning>
         <div className="site-loader" id="site-loader" aria-hidden="true">
           <div className="site-loader__mark">
-            <svg className="bm-build" viewBox="0 0 120 152" width="120" height="152" aria-hidden="true">
-              <g className="bm-build__layer" style={{ '--i': 3 }}>
-                <polygon points="0,94 60,128 60,146 0,112" fill="var(--bm-left)" />
-                <polygon points="120,94 60,128 60,146 120,112" fill="var(--bm-right)" />
-                <polygon points="60,60 120,94 60,128 0,94" fill="var(--bm-top)" />
-              </g>
-              <g className="bm-build__layer" style={{ '--i': 2 }}>
-                <polygon points="0,76 60,110 60,128 0,94" fill="var(--bm-left)" />
-                <polygon points="120,76 60,110 60,128 120,94" fill="var(--bm-right)" />
-                <polygon points="60,42 120,76 60,110 0,76" fill="var(--bm-top)" />
-              </g>
-              <g className="bm-build__layer" style={{ '--i': 1 }}>
-                <polygon points="0,58 60,92 60,110 0,76" fill="var(--bm-left)" />
-                <polygon points="120,58 60,92 60,110 120,76" fill="var(--bm-right)" />
-                <polygon points="60,24 120,58 60,92 0,58" fill="var(--bm-top)" />
-              </g>
-              <g className="bm-build__layer" style={{ '--i': 0 }}>
-                <polygon points="0,40 60,74 60,92 0,58" fill="var(--bm-left)" />
-                <polygon points="120,40 60,74 60,92 120,58" fill="var(--bm-right)" />
-                <polygon points="60,6 120,40 60,74 0,40" fill="var(--bm-top)" />
-                <polygon points="60,23 90,40 60,57 30,40" fill="var(--bm-pocket)" />
-                <polygon className="bm-build__boss" points="60,32 77,42 60,52 43,42" fill="var(--bm-boss)" />
-              </g>
-            </svg>
+            <span className="bm-build" aria-hidden="true" />
             <p className="site-loader__word">BigMan Trading</p>
           </div>
         </div>
