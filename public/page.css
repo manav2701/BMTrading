@@ -227,12 +227,6 @@ html.loader-off .site-loader { display: none; }
 /* a lot, as it leaves the desk: the photograph fills its card like the other two fill theirs */
 .bm-deck__card--shot { padding: 0; position: relative; overflow: hidden; gap: 0; }
 .bm-deck__card--shot > img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.bm-deck__shotcap {
-  position: absolute; inset: auto 10px 10px; padding: 9px 12px; border-radius: 11px;
-  background: rgb(20 23 26 / .62); backdrop-filter: blur(8px);
-  color: #f1efeb; font-size: var(--t-small); line-height: 1.3;
-}
-
 /* the numbers */
 .bm-deck__card--facts { gap: var(--s-4); }
 .bm-deck__card--facts li { display: grid; gap: 1px; }

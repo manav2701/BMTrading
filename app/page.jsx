@@ -228,7 +228,6 @@ export default function Page() {
                 alt="Sealed phone cartons stacked on a desk beside a handset out of its box"
                 width="1152" height="1728" fetchPriority="high"
               />
-              <figcaption className="bm-deck__shotcap">A lot, as it leaves the desk.</figcaption>
             </figure>
 
             <ul className="bm-deck__card bm-deck__card--facts">
