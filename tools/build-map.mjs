@@ -115,22 +115,36 @@ const arcPath = (a, b) => {
   return `M${a[0]} ${a[1]}Q${(mx - (dy / len) * bow).toFixed(1)} ${(my + (dx / len) * bow).toFixed(1)} ${b[0]} ${b[1]}`;
 };
 
-/* the map ships as its own file, so it carries the brand's ink itself */
+/* the map ships as its own file, so it carries the brand's ink and its motion itself:
+   an <img> runs a standalone SVG's own CSS and SMIL, so the routes flow and the lots fly
+   without a line of script on the page. */
 const STYLE = `<style>
-.l path{fill:none;stroke:#9aa6b8;stroke-width:3;stroke-linecap:round}
-.r path{fill:none;stroke:#00244a;stroke-width:1.4;stroke-dasharray:3 5;opacity:.62}
-.e circle{fill:#4e585e}
-.h circle{fill:none;stroke:#00244a}
-.h circle:nth-child(1){fill:#00244a;stroke:none;opacity:.14}
-.h circle:nth-child(2){opacity:.45}
-.h circle:nth-child(3){fill:#00244a;stroke:none}
+.l path{fill:none;stroke:#b9b2a6;stroke-width:3;stroke-linecap:round}
+.r path{fill:none;stroke:#8f4718;stroke-width:1.5;stroke-dasharray:3 6;opacity:.55;
+  animation:flow 1.8s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-9}}
+.e circle{fill:#8f4718;opacity:.5;animation:land 4s ease-in-out infinite}
+@keyframes land{0%,70%,100%{opacity:.45;r:4}82%{opacity:1;r:6}}
+.h circle{fill:none;stroke:#8f4718}
+.h circle:nth-child(1){fill:#8f4718;stroke:none;opacity:.12;animation:ping 4s ease-out infinite}
+@keyframes ping{0%{opacity:.26;r:7}70%,100%{opacity:0;r:26}}
+.h circle:nth-child(2){opacity:.4}
+.h circle:nth-child(3){fill:#8f4718;stroke:none}
+.p circle{fill:#15181b}
+@media (prefers-reduced-motion: reduce){
+  .r path,.e circle,.h circle:nth-child(1){animation:none}
+  .h circle:nth-child(1){opacity:.12}
+  .p{display:none}
+}
 </style>`;
 
+const DUR = [5.2, 6.1, 5.6, 6.6, 4.8, 5.9, 4.4, 7.2, 6.8];   // one flight time per route
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" class="bm-world" role="img" aria-label="A dotted world map with the Dubai desk marked and routes drawn from it to west, east and southern Africa, south and east Asia, Europe, Turkey and Latin America">${STYLE}
 <g class="l bm-world__land"><path d="${dots.map(([x, y]) => `M${x} ${y}h0`).join("")}"/></g>
-<g class="r bm-world__routes">${OUT.map((d) => `<path d="${arcPath(hub, at(d.lon, d.lat))}"/>`).join("")}</g>
-<g class="e bm-world__ends">${OUT.map((d) => { const [x, y] = at(d.lon, d.lat); return `<circle cx="${x}" cy="${y}" r="4"/>`; }).join("")}</g>
+<g class="r bm-world__routes">${OUT.map((d, i) => `<path id="rt${i}" d="${arcPath(hub, at(d.lon, d.lat))}"/>`).join("")}</g>
+<g class="e bm-world__ends">${OUT.map((d, i) => { const [x, y] = at(d.lon, d.lat); return `<circle cx="${x}" cy="${y}" r="4" style="animation-delay:${((DUR[i % DUR.length]) - 0.6).toFixed(1)}s;animation-duration:${DUR[i % DUR.length]}s"/>`; }).join("")}</g>
 <g class="h bm-world__hub"><circle cx="${hub[0]}" cy="${hub[1]}" r="20"/><circle cx="${hub[0]}" cy="${hub[1]}" r="11"/><circle cx="${hub[0]}" cy="${hub[1]}" r="5.2"/></g>
+<g class="p bm-world__lots">${OUT.map((d, i) => `<circle r="3.2"><animateMotion dur="${DUR[i % DUR.length]}s" begin="${(i * 0.7).toFixed(1)}s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1"><mpath href="#rt${i}"/></animateMotion><animate attributeName="opacity" dur="${DUR[i % DUR.length]}s" begin="${(i * 0.7).toFixed(1)}s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.08;0.9;1"/></circle>`).join("")}</g>
 </svg>`;
 
 writeFileSync(join(HERE, "..", "public", "assets", "iso", "world.svg"), svg);

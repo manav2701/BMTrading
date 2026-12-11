@@ -5,7 +5,8 @@
     1 new            sealed boxes under a seal strip
     2 refurbished    phones on a bench tray with the bit rail and a QC card
     3 used           a mixed lot, three grade stamps on the tray floor
-    4 back-to-back   the tray is empty on purpose: in-port, out-port and the route between them
+    4 back-to-back   no stock held: an in-port, an out-port, the route between them, a margin sign
+                     standing on the floor and a sealed box leaving each port
 
   Built with the Anatomy kit (kit/iso-kit.mjs, MIT; vendored as tools/iso-kit.mjs).
   Run: node tools/build-cube.mjs  ->  app/cube-figures.js
@@ -289,6 +290,23 @@ function contentUsed(slide, lit) {
   return out.join("");
 }
 
+/* ---------- the margin sign, standing on the back-to-back tray ----------
+   An extruded glyph this small reads as a stack of blocks once the camera shears it, so
+   the per-cent is set on the face of a standing plate instead, where it lies flat in the
+   picture plane and stays a per-cent sign at any size the page draws the case at. */
+const SG_W = 34, SG_TH = 2.6, SG_H = 23, SG_PLINTH = 2.4;
+function dealSign(cx, cy, deck, lit) {
+  const x0 = cx - SG_W / 2, y0 = cy - SG_TH / 2;
+  const top = deck + SG_PLINTH + SG_H;
+  const face = y0;                                   // the side the camera reads
+  return [
+    S(slab({ x: x0 - 4, y: y0 - 4, w: SG_W + 8, d: SG_TH + 8, r: 1.4 }, deck, SG_PLINTH, 3, 0.4), { tone: "mid", crease: "faint" }),
+    S(slab({ x: x0, y: y0, w: SG_W, d: SG_TH, r: 0.8 }, deck + SG_PLINTH, SG_H, 2, 0.4), { tone: "hi", lit: true, crease: "faint" }),
+    k.faceTextSvg(k.sideMatrix([cx, face, 0], top - 6.5, P, "left"), "%", { size: 13, tone: "lit", anchor: "middle" }),
+    k.faceTextSvg(k.sideMatrix([cx, face, 0], top - 17.5, P, "left"), "MARGIN", { size: 3.4, tone: "mid", anchor: "middle" }),
+  ].join("");
+}
+
 function contentB2B(slide, lit) {
   const z = trayZ(3) + 3;
   const plan = trayPlan(slide);
@@ -307,6 +325,14 @@ function contentB2B(slide, lit) {
   out.push(k.wireSvg(at([...inAt, z + 5.6]), at([...outAt, z + 5.6]), {
     via: via.map(([x, y]) => at([x, y, z + 5.6])), tone: "hi", size: 1.4,
   }));
+  // the deal the desk does hold: a per-cent mark standing on the tray floor between the two
+  // ports, with a sealed box leaving each one, so the tray reads as a margin, not as empty
+  out.push(dealSign((plan.x + plan.w / 2) - 2, plan.y + plan.d / 2 - 6, z, lit));
+  for (const [bx, by] of byDepth([[inAt[0] + 2, inAt[1] - 22], [outAt[0] - 20, outAt[1] + 10]])) {
+    out.push(S(slab({ x: bx, y: by, w: 19, d: 13, r: 1.2 }, z, 7, 3, 0.5), { tone: "mid", lit, crease: "faint" }));
+    out.push(L(k.lineOnTop([bx + 9.5, by + 1], [bx + 9.5, by + 12], z + 7, P), { tone: "faint" }));
+  }
+
   // the routing slip, the one piece of paper the desk does hold
   const slip = { x: plan.x + 34, y: plan.y + plan.d - 24, w: 26, d: 17, r: 0.8 };
   out.push(S(slab(slip, z, 0.7, 3, 0.2), { tone: "lo", crease: "none" }));

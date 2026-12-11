@@ -82,7 +82,7 @@ const LINES = [
     body: 'You give the model and the volume. We match a seller, hold the paperwork and the lot ships direct.',
     card: 'You name the model and the volume. We match a seller and the lot ships direct.',
     spec: 'No stock held · seller matched · ships direct',
-    tray: 'The empty tray: an in-port and an out-port, the route drawn between them.',
+    tray: 'No stock in the tray: two ports, the route between them and the margin we take on it.',
     img: photo('bmt-cargo', 1024, 576, 'A netted pallet going up to the rear cargo door of a freighter at dusk'),
   },
 ];
@@ -345,7 +345,7 @@ export default function Page() {
               <p>Every unit is tested, IMEI-listed and stamped with its grade before it leaves the bench.</p>
             </div>
             <div className="grid grid--top">
-            <div className="span-6">
+            <div className="span-5">
               <ul className="rows">
                 <li><span className="rows__name">Grade A<small>Original or OEM parts, battery 85% or more</small></span><span className="rows__value">12-month warranty</span></li>
                 <li><span className="rows__name">Grade B and C<small>Every mark and fault listed per unit</small></span><span className="rows__value">Priced to the grade</span></li>
@@ -378,7 +378,7 @@ export default function Page() {
               <p>Send the models and the volume. We come back with the price, the grade split and the incoterm.</p>
             </div>
             <div className="grid grid--top">
-            <div className="span-6">
+            <div className="span-5">
               <form
                 className="form bm-form"
                 action="https://formsubmit.co/contact@bigman.biz"

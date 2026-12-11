@@ -174,7 +174,7 @@ html.loader-off .site-loader { display: none; }
 
 /* ============================== the hero and its lede frame ============================ */
 .bm-hero {
-  position: relative; padding-top: calc(var(--s-11) + 16px); padding-bottom: 0; text-align: center;
+  position: relative; padding-top: calc(var(--s-10) + 16px); padding-bottom: 0; text-align: center;
   display: grid; justify-items: center;
 }
 .bm-hero__inner { display: grid; justify-items: center; gap: var(--s-5); text-align: center; }
@@ -418,3 +418,44 @@ main > .section:not(.hero):not(.bm-casesec) > .wrap.grid { align-content: center
 #quote .section-head { margin-bottom: var(--s-7); }
 #quote .qa-set dd { margin-bottom: var(--s-4); }
 @media (min-width: 640px) { .bm-form { gap: var(--s-4) var(--s-6); } }
+
+/* ===================== a section grows rather than spill into the next =================
+   The kit pins every section to a whole number of screens. On a short window its content
+   runs straight out of the bottom and over the section below (the brand row was landing
+   half on the dark ground). Keep the screen as a floor, not a ceiling. */
+main > :is(section, .section):not(.bm-casesec) {
+  height: auto;
+  min-height: calc(var(--h, 1) * 100vh);
+  min-height: calc(var(--h, 1) * 100svh);
+}
+footer.closing { height: auto; min-height: calc(var(--h, 1) * 100svh); }
+
+/* the hero's words sit on the page's centre line: the kit makes .wrap a flex column, so
+   the children need align-items, not the grid's justify-items, to come off the left edge */
+.bm-hero__inner { align-items: center; }
+.bm-hero__inner > * { width: 100%; }
+.bm-hero__inner > .btn-row { width: auto; }
+
+/* The form and the questions needed a real gutter, not the 24px grid gap. Widening the
+   gap would have broken the twelve columns, so the left half gives up its sixth column
+   and the empty column is the gutter: a column and its two gaps, about 150px. */
+
+/* the case never outgrows its stage, at any window */
+.bm-stage__case { max-height: 100%; }
+
+/* ===================== the case scene fits the window it is read in ===================
+   A closed chapter is one line: its tray number and its tray line belong to the chapter
+   being read, not to the three waiting their turn. Left visible they made the column
+   taller than a short window, and the kit's grid centres that column, so the case was
+   clipped off the top of its own stage. */
+.bm-casesec.section .is-live .mo-pc__step:not(.is-on) .bm-step__no,
+.bm-casesec.section.is-live .mo-pc__step:not(.is-on) .bm-step__no,
+.bm-casesec.section.is-live .mo-pc__step:not(.is-on) .bm-step__tray { display: none; }
+
+@media (min-width: 1024px) and (max-height: 900px) {
+  .bm-casesec.section.is-live .bm-casesec__lead,
+  .bm-casesec.section.is-live .mo-pc__text > .t-label,
+  .bm-casesec.section.is-live .mo-pc__text > .btn-row { display: none; }
+  .bm-casesec.section.is-live .mo-pc__steps { gap: var(--s-4); }
+  .bm-casesec.section.is-live h2 { font-size: clamp(26px, 2.4vw, 38px); }
+}
