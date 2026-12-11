@@ -384,3 +384,37 @@ body.nav-locked .bm-wa { opacity: 0; pointer-events: none; }
 @media (min-width: 1024px) {
   .bm-casesec.is-live { --mo-hold: 1; }
 }
+
+/* =========================== one rhythm, one axis =====================================
+   The kit gives a section a fixed height and starts its content at the top, so a short
+   section ends in dead ground and a full one runs to its own edge; next to each other
+   the gaps read as random. Pad both ends the same and centre the content between them:
+   every pair of neighbours gets the same air, and nothing touches the ground below it. */
+main > .section:not(.hero):not(.bm-casesec) { padding-bottom: calc(var(--padt) + var(--bar)); }
+main > .section:not(.hero):not(.bm-casesec) > .wrap:not(.grid) { justify-content: center; }
+main > .section:not(.hero):not(.bm-casesec) > .wrap.grid { align-content: center; }
+
+/* the page is set on its centre line, so every section head is set on it too */
+.section-head { margin-inline: auto; justify-items: center; text-align: center; }
+.section-head > * { max-width: 62ch; }
+.section > .wrap > .btn-row { justify-content: center; }
+.bm-promise .wrap { text-align: center; justify-items: center; }
+.bm-promise .mo-wh__text { margin-inline: auto; }
+/* the pinned case keeps its own split: its words run down the left beside the figure */
+.bm-casesec .mo-pc__text { text-align: start; }
+
+/* the two split sections carry a full-width head over the split */
+#grades > .wrap > .grid, #quote > .wrap > .grid { width: 100%; }
+.bm-tall { align-self: center; max-height: 62svh; }
+
+/* the quote fits one screen: the short fields pair up, the list and the buttons run full width */
+@media (min-width: 640px) {
+  .bm-form { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5) var(--s-6); }
+  .bm-form > .field--wide, .bm-form > .btn-row, .bm-form > .form__status, .bm-form > .t-small { grid-column: 1 / -1; }
+  .bm-form > .btn-row { justify-content: flex-start; }
+}
+.bm-map { margin: var(--s-6) 0; }
+.bm-map > img { max-width: 740px; }
+#quote .section-head { margin-bottom: var(--s-7); }
+#quote .qa-set dd { margin-bottom: var(--s-4); }
+@media (min-width: 640px) { .bm-form { gap: var(--s-4) var(--s-6); } }

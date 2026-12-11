@@ -102,7 +102,6 @@ export const QA = [
   ['When do I see the IMEI sheet?', 'With the quote, before any money moves.'],
   ['Do you give credit terms?', 'After a third clean transaction. Before that, bank transfer or escrow.'],
   ['Who clears the goods?', 'You do on EXW, FOB and CIF. We do on DDP.'],
-  ['How fast does a quote come back?', 'Inside one working day, Monday to Saturday.'],
 ];
 
 /* #case: the figure is the case itself, with this line's tray run out of it and the four
@@ -340,12 +339,13 @@ export default function Page() {
 
         {/* #grades */}
         <section className="section" id="grades" aria-labelledby="grades-h">
-          <div className="wrap grid grid--top">
+          <div className="wrap">
+            <div className="section-head">
+              <h2 id="grades-h">Phone grades</h2>
+              <p>Every unit is tested, IMEI-listed and stamped with its grade before it leaves the bench.</p>
+            </div>
+            <div className="grid grid--top">
             <div className="span-6">
-              <div className="section-head">
-                <h2 id="grades-h">Phone grades</h2>
-                <p>Every unit is tested, IMEI-listed and stamped with its grade before it leaves the bench.</p>
-              </div>
               <ul className="rows">
                 <li><span className="rows__name">Grade A<small>Original or OEM parts, battery 85% or more</small></span><span className="rows__value">12-month warranty</span></li>
                 <li><span className="rows__name">Grade B and C<small>Every mark and fault listed per unit</small></span><span className="rows__value">Priced to the grade</span></li>
@@ -366,19 +366,21 @@ export default function Page() {
                 width="1024" height="576" loading="lazy"
               />
             </figure>
+            </div>
           </div>
         </section>
 
         {/* #quote */}
-        <section className="section" id="quote" style={{ '--h': 2 }} aria-labelledby="quote-h">
-          <div className="wrap grid grid--top">
+        <section className="section" id="quote" aria-labelledby="quote-h">
+          <div className="wrap">
+            <div className="section-head">
+              <h2 id="quote-h">Your quote request</h2>
+              <p>Send the models and the volume. We come back with the price, the grade split and the incoterm.</p>
+            </div>
+            <div className="grid grid--top">
             <div className="span-6">
-              <div className="section-head">
-                <h2 id="quote-h">Your quote request</h2>
-                <p>Send the models and the volume. We come back with the price, the grade split and the incoterm.</p>
-              </div>
               <form
-                className="form"
+                className="form bm-form"
                 action="https://formsubmit.co/contact@bigman.biz"
                 method="post"
                 data-endpoint="https://formsubmit.co/ajax/contact@bigman.biz"
@@ -412,7 +414,7 @@ export default function Page() {
                     <option value="DDP">DDP</option>
                   </select>
                   <p className="field__error" id="f-incoterm-err" hidden>Pick how the lot should travel.</p></div>
-                <div className="field"><label htmlFor="f-models">Models</label>
+                <div className="field field--wide"><label htmlFor="f-models">Models</label>
                   <textarea id="f-models" name="models" rows="3" autoComplete="off" required aria-describedby="f-models-err"></textarea>
                   <p className="field__error" id="f-models-err" hidden>Write the models you want, one line each.</p></div>
                 <div className="field"><label htmlFor="f-volume">Units</label>
@@ -427,20 +429,12 @@ export default function Page() {
               </form>
             </div>
             <div className="span-6 start-7 quote__side">
-              <figure className="bm-side-photo">
-                <img
-                  src="/assets/img/bmt-contact-1024.webp"
-                  srcSet="/assets/img/bmt-contact-640.webp 640w, /assets/img/bmt-contact-1024.webp 1024w"
-                  sizes="(max-width: 1023px) 100vw, 46vw"
-                  alt="Two traders reading a stock list off a phone at the desk"
-                  width="1024" height="576" loading="lazy"
-                />
-              </figure>
               <dl className="qa-set">
                 {QA.map(([q, a]) => (
                   <div key={q}><dt>{q}</dt><dd>{a}</dd></div>
                 ))}
               </dl>
+            </div>
             </div>
           </div>
         </section>
