@@ -394,11 +394,31 @@ html.loader-off .site-loader { display: none; }
 /* ===================== the quote form sits on its own card ===========================
    A form on the page's own ground reads as loose fields. Lifting it onto a surface makes
    the thing you fill in look like a thing, and sets it apart from the questions beside it. */
+/* The form stands on a dark card, so the one place on the page that asks the visitor for
+   something is the one place that looks different. Every colour it needs is written here
+   rather than inherited from a ground class: .bm-panel .field input is more specific than
+   any .ground-inverse rule could be without a fight, and a fight here is how the fields
+   ended up pale text on pale ground. */
 .bm-panel {
-  background: var(--p-surface); border: 1px solid rgb(21 24 27 / .07); border-radius: 20px;
-  padding: var(--s-6); box-shadow: 0 1px 2px rgb(21 24 27 / .04), 0 24px 48px -32px rgb(21 24 27 / .3);
+  background: var(--p-inv-bg); color: var(--p-inv-ink);
+  border: 1px solid color-mix(in oklab, var(--p-inv-ink) 14%, transparent); border-radius: 20px;
+  padding: var(--s-6); box-shadow: 0 1px 2px rgb(10 12 14 / .3), 0 26px 60px -28px rgb(10 12 14 / .55);
 }
-.bm-panel .field input, .bm-panel .field select, .bm-panel .field textarea { background: var(--p-bg); }
+.bm-panel .field label, .bm-panel label { color: var(--p-inv-muted); }
+.bm-panel .field input, .bm-panel .field select, .bm-panel .field textarea {
+  background: color-mix(in oklab, var(--p-inv-ink) 8%, transparent);
+  border: 1px solid color-mix(in oklab, var(--p-inv-ink) 22%, transparent);
+  color: var(--p-inv-ink);
+}
+.bm-panel .field input:focus-visible, .bm-panel .field select:focus-visible, .bm-panel .field textarea:focus-visible {
+  border-color: var(--p-inv-accent); outline-color: var(--p-inv-accent);
+}
+.bm-panel ::placeholder { color: color-mix(in oklab, var(--p-inv-ink) 45%, transparent); }
+.bm-panel select option { background: #1e2227; color: #f1efeb; }
+.bm-panel .muted, .bm-panel .form__status { color: var(--p-inv-muted); }
+.bm-panel .link, .bm-panel a:not(.btn) { color: var(--p-inv-ink); }
+.bm-panel .field__error { color: #e98b7a; }
+.bm-panel .btn--primary { background: var(--p-inv-action); color: var(--p-inv-action-ink); }
 @media (max-width: 767px) { .bm-panel { padding: var(--s-5); border-radius: 16px; } }
 
 
@@ -571,23 +591,6 @@ footer.closing { height: auto; min-height: calc(var(--h, 1) * 100svh); }
 /* ===================== the quote form, on its own dark card =========================
    ground-inverse flips every colour token, so the fields, labels and rules inside the
    card follow without a rule each. The card keeps its own padding and lift. */
-/* .bm-panel sets its own background later in this file than .ground-inverse does in
-   system.css, so the ground needs the extra class to win it back */
-.bm-panel.ground-inverse {
-  background: var(--p-inv-bg);
-  border-color: color-mix(in oklab, var(--p-inv-ink) 16%, transparent);
-  box-shadow: 0 1px 2px rgb(10 12 14 / .3), 0 26px 60px -28px rgb(10 12 14 / .6);
-}
-.bm-panel.ground-inverse label, .bm-panel.ground-inverse legend { color: var(--p-inv-muted); }
-.bm-panel.ground-inverse .btn--primary { background: var(--p-inv-action); color: var(--p-inv-action-ink); }
-.bm-panel.ground-inverse input, .bm-panel.ground-inverse select, .bm-panel.ground-inverse textarea {
-  background: color-mix(in oklab, var(--p-inv-ink) 7%, transparent);
-  border-color: color-mix(in oklab, var(--p-inv-ink) 20%, transparent);
-  color: var(--p-inv-ink);
-}
-.bm-panel.ground-inverse ::placeholder { color: var(--p-inv-muted); }
-.bm-panel.ground-inverse select option { background: var(--p-inv-bg); color: var(--p-inv-ink); }
-
 /* ========================== the footer, dark ========================================
    The page ends on the same ink the statement section uses, so the contact details and
    the last call to action read as one closing block rather than more pale page. */

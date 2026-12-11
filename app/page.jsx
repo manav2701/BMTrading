@@ -382,7 +382,7 @@ export default function Page() {
             </div>
             <div className="grid grid--top">
             <div className="span-5">
-              <div className="bm-panel ground-inverse">
+              <div className="bm-panel">
               <form
                 className="form bm-form"
                 action="https://formsubmit.co/contact@bigman.biz"

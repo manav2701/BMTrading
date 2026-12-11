@@ -166,7 +166,7 @@ function topRow(out = -1) {
 /* Everything that stands on the deck is laid out left to right with a clear gap: the top
    row of books and its bookend, then the open book, the phone in front of it, and the
    carton off to the right. Nothing crosses anything, in plan or on screen. */
-const PG_W = 38, PG_D = 44, PG_T = 3;
+const PG_W = 42, PG_D = 44, PG_T = 3;
 const OPEN_X = -40, OPEN_Y = CASE.y + 4;
 
 /* lines: how many ruled strokes to draw on each page, and whether to carry the amount */
@@ -194,11 +194,16 @@ function openBook(left, right, { amount = null, lit = true } = {}) {
   if (right > 0) out.push(rule(rx, right, "bm-rule bm-rule--r"));
 
   if (amount) {
-    // the figure, set across the right page: a top face carries it, so it lies on the paper
-    out.push(`<g class="bm-amount">${k.faceTextSvg(
-      k.topMatrix([rx + PG_W / 2, OPEN_Y + PG_D / 2], z + PG_T + 0.2, P, "x"),
-      amount, { size: 6.4, tone: "lit", anchor: "middle" },
-    )}</g>`);
+    // The figure, set across the right page: a top face carries it, so it lies on the paper.
+    // It has the page to itself — the ruling that used to run above and below it only made
+    // it look smaller — so it can be set large, with "Only" under it.
+    const cx = rx + PG_W / 2, mid = OPEN_Y + PG_D / 2, zz = z + PG_T + 0.2;
+    out.push(`<g class="bm-amount">`
+      + k.faceTextSvg(k.topMatrix([cx, mid - 3], zz, P, "x"), amount,
+        { size: 9, tone: "lit", anchor: "middle" })
+      + k.faceTextSvg(k.topMatrix([cx, mid + 8], zz, P, "x"), "Only",
+        { size: 5.5, tone: "lit", anchor: "middle" })
+      + `</g>`);
   }
   return out.join("");
 }
@@ -306,7 +311,7 @@ function plane(cx, cy, z, sc = 1) {
   const FUS = 62 * sc, FW = 13 * sc;                 // the hull, nose at -y
   const NOSE = cy - FUS / 2, TAIL = cy + FUS / 2;
   const body = { x: cx - FW / 2, y: NOSE, w: FW, d: FUS, r: 6 * sc };
-  out.push(`<path class="iso-halo" d="${k.haloOf(body, z - 1, 1, P)}"/>`);
+  // no halo: it is a contact shadow, and nothing the freighter flies over is in the frame
 
   // one wing a side, meeting the hull, with an engine slung under it
   for (const sgn of [1, -1]) {
@@ -361,7 +366,7 @@ function pose2() {
   return [
     bookcase(), lowerShelf(), deck(), row.svg,
     monogram(MONO.x, MONO.y, 0, MONO.sc),
-    G(openBook(7, 4, { amount: "$ 48,500" }), 'class="bm-book bm-book--turn"'),
+    G(openBook(7, 0, { amount: "$ 48,500" }), 'class="bm-book bm-book--turn"'),
     G(phone({ lit: false }), 'class="bm-phone bm-phone--off"'),
     carton(),
   ].join("");
@@ -401,7 +406,7 @@ function pose4() {
 /* ======================= dressing ======================= */
 const LABELS = [
   "A low bookcase. The order book is out of its slot and lying open on the deck, the list ruled down its left page, the phone it came in on beside it, a sealed carton to the right",
-  "The same desk, the book turned to its next spread: the list on the left, the quoted amount written across the right page",
+  "The same desk, the book turned to its next spread: the list on the left, the quoted amount written large across the right page",
   "The book back in its slot on the deck, and the carton beside it stamped APPROVED, the stamp still over it",
   "A freighter running out across the frame, nose up and away: the lot has left the desk",
 ];
